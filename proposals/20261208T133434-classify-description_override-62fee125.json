@@ -1,0 +1,56 @@
+{
+  "id": "20261208T133434-classify-description_override-62fee125",
+  "agent": "classify",
+  "kind": "description_override",
+  "risk": "medium",
+  "status": "pending",
+  "summary": "3 low-confidence classifications to confirm or correct (edit, then approve)",
+  "created_at": "2026-12-08T13:34:34Z",
+  "evidence": null,
+  "payload": [
+    {
+      "description_template": "alarm going off <bldg> no apparent reason",
+      "tickets": 159,
+      "examples": [
+        "alarm going off Annex East no apparent reason",
+        "alarm going off Annex West no apparent reason"
+      ],
+      "llm_answer": {
+        "category": "Fire & Life Safety",
+        "issue_type": "alarm_false_trigger",
+        "is_safety_hazard": false,
+        "severity": "high",
+        "confidence": 0.5
+      }
+    },
+    {
+      "description_template": "cold",
+      "tickets": 121,
+      "examples": [
+        "cold"
+      ],
+      "llm_answer": {
+        "category": "HVAC",
+        "issue_type": "temperature_too_cold",
+        "is_safety_hazard": false,
+        "severity": "medium",
+        "confidence": 0.45
+      }
+    },
+    {
+      "description_template": "climate control",
+      "tickets": 1,
+      "examples": [
+        "Climate Control"
+      ],
+      "llm_answer": {
+        "category": "HVAC",
+        "issue_type": "climate_control_issue",
+        "is_safety_hazard": false,
+        "severity": "medium",
+        "confidence": 0.5
+      }
+    }
+  ],
+  "review": null
+}

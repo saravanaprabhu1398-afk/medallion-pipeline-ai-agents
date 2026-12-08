@@ -1,0 +1,303 @@
+{
+  "id": "20261208T132946-schema-silver_schema-92704326",
+  "agent": "schema",
+  "kind": "silver_schema",
+  "risk": "high",
+  "status": "pending",
+  "summary": "typed silver schema for 13 columns",
+  "created_at": "2026-12-08T13:29:46Z",
+  "evidence": [
+    {
+      "column": "ticket_id",
+      "type": "VARCHAR",
+      "non_empty_raw": 10272,
+      "typed_non_null": 10258,
+      "parse_rate": 0.9986,
+      "status": "ok"
+    },
+    {
+      "column": "created_at",
+      "type": "TIMESTAMP",
+      "status": "error",
+      "error": "Binder Error: No function matches the given name and argument types 'try_strptime(VARCHAR, STRING_LITERAL, STRING_LITERAL)'. You might need to add explicit type casts.\n\tCandidate functions:\n\ttry_strpt"
+    },
+    {
+      "column": "resolved_at",
+      "type": "TIMESTAMP",
+      "status": "error",
+      "error": "Binder Error: No function matches the given name and argument types 'try_strptime(VARCHAR, STRING_LITERAL, STRING_LITERAL, STRING_LITERAL, STRING_LITERAL, STRING_LITERAL)'. You might need to add expli"
+    },
+    {
+      "column": "category",
+      "type": "VARCHAR",
+      "non_empty_raw": 10275,
+      "typed_non_null": 10275,
+      "parse_rate": 1.0,
+      "status": "ok"
+    },
+    {
+      "column": "priority",
+      "type": "VARCHAR",
+      "non_empty_raw": 9200,
+      "typed_non_null": 8609,
+      "parse_rate": 0.9358,
+      "status": "ok"
+    },
+    {
+      "column": "status",
+      "type": "VARCHAR",
+      "non_empty_raw": 10270,
+      "typed_non_null": 10259,
+      "parse_rate": 0.9989,
+      "status": "ok"
+    },
+    {
+      "column": "building",
+      "type": "VARCHAR",
+      "non_empty_raw": 10274,
+      "typed_non_null": 10274,
+      "parse_rate": 1.0,
+      "status": "ok"
+    },
+    {
+      "column": "description",
+      "type": "VARCHAR",
+      "non_empty_raw": 10163,
+      "typed_non_null": 10163,
+      "parse_rate": 1.0,
+      "status": "ok"
+    },
+    {
+      "column": "submitted_by",
+      "type": "VARCHAR",
+      "non_empty_raw": 10273,
+      "typed_non_null": 10273,
+      "parse_rate": 1.0,
+      "status": "ok"
+    },
+    {
+      "column": "assigned_to",
+      "type": "VARCHAR",
+      "non_empty_raw": 7158,
+      "typed_non_null": 6082,
+      "parse_rate": 0.8497,
+      "status": "ok"
+    },
+    {
+      "column": "resolution_notes",
+      "type": "VARCHAR",
+      "non_empty_raw": 8705,
+      "typed_non_null": 8705,
+      "parse_rate": 1.0,
+      "status": "ok"
+    },
+    {
+      "column": "cost",
+      "type": "DECIMAL(12, 2)",
+      "non_empty_raw": 7643,
+      "typed_non_null": 5654,
+      "parse_rate": 0.7398,
+      "agrees_with_hand_built": 0.8844,
+      "status": "ok"
+    },
+    {
+      "column": "sla_hours",
+      "type": "INTEGER",
+      "non_empty_raw": 8240,
+      "typed_non_null": 7194,
+      "parse_rate": 0.8731,
+      "agrees_with_hand_built": 0.8984,
+      "status": "ok"
+    }
+  ],
+  "payload": {
+    "columns": [
+      {
+        "source_column": "ticket_id",
+        "target_column": "ticket_id",
+        "target_type": "VARCHAR",
+        "null_tokens": [
+          "N/A",
+          "",
+          "NULL"
+        ],
+        "formats": [],
+        "sentinels": [],
+        "expression": "CASE WHEN ticket_id IN ('N/A', '', 'NULL') THEN NULL ELSE try_cast(ticket_id AS VARCHAR) END",
+        "sensitivity": "public",
+        "rationale": "The column has many unique values and no clear format, so it remains as VARCHAR."
+      },
+      {
+        "source_column": "created_at",
+        "target_column": "created_at",
+        "target_type": "TIMESTAMP",
+        "null_tokens": [
+          "00/00/0000"
+        ],
+        "formats": [
+          "%Y-%m-%d",
+          "%d/%m/%Y"
+        ],
+        "sentinels": [],
+        "expression": "CASE WHEN created_at IN ('', '00/00/0000') THEN NULL ELSE try_strptime(created_at, '%Y-%m-%d', '%d/%m/%Y') END",
+        "sensitivity": "public",
+        "rationale": "The column has a mix of date formats and many empty values."
+      },
+      {
+        "source_column": "resolved_at",
+        "target_column": "resolved_at",
+        "target_type": "TIMESTAMP",
+        "null_tokens": [
+          "",
+          "???",
+          "9999-99-99a99:99:99"
+        ],
+        "formats": [
+          "%Y-%m-%d %H:%M:%S",
+          "%Y-%m-%dT%H:%M:%S",
+          "%d/%m/%Y %I:%M %p",
+          "%d-%b-%Y %H:%M",
+          "%Y-%m-%d %H:%M:%S"
+        ],
+        "sentinels": [],
+        "expression": "CASE WHEN resolved_at IN ('', '???', '9999-99-99a99:99:99') THEN NULL ELSE try_strptime(resolved_at, '%Y-%m-%d %H:%M:%S', '%Y-%m-%dT%H:%M:%S', '%d/%m/%Y %I:%M %p', '%d-%b-%Y %H:%M', '%Y-%m-%d %H:%M:%S') END",
+        "sensitivity": "public",
+        "rationale": "The column has many empty values and various timestamp formats."
+      },
+      {
+        "source_column": "category",
+        "target_column": "category",
+        "target_type": "VARCHAR",
+        "null_tokens": [],
+        "formats": [],
+        "sentinels": [],
+        "expression": "CASE WHEN category = 'pest control' THEN 'Pest Control' ELSE try_cast(category AS VARCHAR) END",
+        "sensitivity": "public",
+        "rationale": "The column has many unique values and no clear format, so it remains as VARCHAR."
+      },
+      {
+        "source_column": "priority",
+        "target_column": "priority",
+        "target_type": "VARCHAR",
+        "null_tokens": [
+          "",
+          "hi"
+        ],
+        "formats": [],
+        "sentinels": [],
+        "expression": "CASE WHEN priority IN ('', 'hi') THEN NULL ELSE try_cast(priority AS VARCHAR) END",
+        "sensitivity": "public",
+        "rationale": "The column has many unique values and no clear format, so it remains as VARCHAR."
+      },
+      {
+        "source_column": "status",
+        "target_column": "status",
+        "target_type": "VARCHAR",
+        "null_tokens": [
+          "NULL"
+        ],
+        "formats": [],
+        "sentinels": [],
+        "expression": "CASE WHEN status = 'NULL' THEN NULL ELSE try_cast(status AS VARCHAR) END",
+        "sensitivity": "public",
+        "rationale": "The column has many unique values and no clear format, so it remains as VARCHAR."
+      },
+      {
+        "source_column": "building",
+        "target_column": "building",
+        "target_type": "VARCHAR",
+        "null_tokens": [],
+        "formats": [],
+        "sentinels": [],
+        "expression": "try_cast(building AS VARCHAR)",
+        "sensitivity": "public",
+        "rationale": "The column has many unique values and no clear format, so it remains as VARCHAR."
+      },
+      {
+        "source_column": "description",
+        "target_column": "description",
+        "target_type": "VARCHAR",
+        "null_tokens": [],
+        "formats": [],
+        "sentinels": [],
+        "expression": "try_cast(description AS VARCHAR)",
+        "sensitivity": "public",
+        "rationale": "The column has many unique values and no clear format, so it remains as VARCHAR."
+      },
+      {
+        "source_column": "submitted_by",
+        "target_column": "submitted_by",
+        "target_type": "VARCHAR",
+        "null_tokens": [],
+        "formats": [],
+        "sentinels": [],
+        "expression": "try_cast(submitted_by AS VARCHAR)",
+        "sensitivity": "confidential",
+        "rationale": "The column contains personal names, which are sensitive."
+      },
+      {
+        "source_column": "assigned_to",
+        "target_column": "assigned_to",
+        "target_type": "VARCHAR",
+        "null_tokens": [
+          "",
+          "maintenance team"
+        ],
+        "formats": [],
+        "sentinels": [],
+        "expression": "CASE WHEN assigned_to IN ('', 'maintenance team') THEN NULL ELSE try_cast(assigned_to AS VARCHAR) END",
+        "sensitivity": "public",
+        "rationale": "The column has many unique values and no clear format, so it remains as VARCHAR."
+      },
+      {
+        "source_column": "resolution_notes",
+        "target_column": "resolution_notes",
+        "target_type": "VARCHAR",
+        "null_tokens": [
+          "",
+          "N/A"
+        ],
+        "formats": [],
+        "sentinels": [],
+        "expression": "CASE WHEN resolution_notes IN ('', 'N/A') THEN NULL ELSE try_cast(resolution_notes AS VARCHAR) END",
+        "sensitivity": "public",
+        "rationale": "The column has many unique values and no clear format, so it remains as VARCHAR."
+      },
+      {
+        "source_column": "cost",
+        "target_column": "cost",
+        "target_type": "DECIMAL(12, 2)",
+        "null_tokens": [
+          "N/A",
+          "",
+          "TBD"
+        ],
+        "formats": [],
+        "sentinels": [
+          "-999"
+        ],
+        "expression": "CASE WHEN cost IN ('', 'N/A', 'TBD') THEN NULL ELSE try_cast(cost AS DECIMAL(12, 2)) END",
+        "sensitivity": "public",
+        "rationale": "The column has many unique values and no clear format, so it remains as VARCHAR."
+      },
+      {
+        "source_column": "sla_hours",
+        "target_column": "sla_hours",
+        "target_type": "INTEGER",
+        "null_tokens": [
+          "",
+          "N/A"
+        ],
+        "formats": [],
+        "sentinels": [
+          "-999"
+        ],
+        "expression": "CASE WHEN sla_hours IN ('', 'N/A') THEN NULL ELSE try_cast(sla_hours AS INTEGER) END",
+        "sensitivity": "public",
+        "rationale": "The column has many unique values and no clear format, so it remains as VARCHAR."
+      }
+    ],
+    "ddl": "CREATE TABLE silver.tickets_typed (\n  ticket_id VARCHAR,\n  created_at TIMESTAMP,\n  resolved_at TIMESTAMP,\n  category VARCHAR,\n  priority VARCHAR,\n  status VARCHAR,\n  building VARCHAR,\n  description VARCHAR,\n  submitted_by VARCHAR,\n  assigned_to VARCHAR,\n  resolution_notes VARCHAR,\n  cost DECIMAL(12, 2),\n  sla_hours INTEGER\n)"
+  },
+  "review": null
+}

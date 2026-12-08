@@ -1,0 +1,12 @@
+raw_value,priority_std,priority_rank
+critical,Critical,1
+crit,Critical,1
+urgent!!!,Critical,1
+asap,Critical,1
+high,High,2
+hi,High,2
+medium,Medium,3
+med,Medium,3
+normal,Medium,3
+low,Low,4
+lo,Low,4

@@ -1,0 +1,13 @@
+# docker-compose up                                                 -> build the warehouse (agents from cache, no API key needed)
+# docker-compose run --rm pipeline python -m pipeline.run --agents live   -> let Claude classify anything not cached
+# docker-compose run --rm pipeline python -m pytest -q              -> tests
+services:
+  pipeline:
+    build: .
+    environment:
+      - ANTHROPIC_API_KEY          # passed through only if set on the host
+      - AGENT_MODEL=${AGENT_MODEL:-claude-opus-5-5}   # or ollama/qwen2.5:14b for a free local model
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}   # Ollama on the host
+    volumes:
+      - .:/app                     # outputs (warehouse, proposals, reports, evals) land on the host
+      - ./data/raw_tickets.csv:/app/data/raw_tickets.csv:ro   # the raw file is never writable

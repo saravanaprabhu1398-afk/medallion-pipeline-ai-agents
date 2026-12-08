@@ -1,0 +1,466 @@
+{
+  "silver": {
+    "table": "silver.tickets",
+    "rows": 10250,
+    "columns": [
+      {
+        "name": "ticket_id",
+        "type": "VARCHAR",
+        "null_rate": 0.0
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "null_rate": 0.0
+      },
+      {
+        "name": "resolved_at",
+        "type": "TIMESTAMP",
+        "null_rate": 0.481
+      },
+      {
+        "name": "category_raw",
+        "type": "VARCHAR",
+        "null_rate": 0.0
+      },
+      {
+        "name": "description",
+        "type": "VARCHAR",
+        "null_rate": 0.011
+      },
+      {
+        "name": "dq_category_swapped",
+        "type": "BOOLEAN",
+        "null_rate": 0.0,
+        "values": [
+          false,
+          true
+        ]
+      },
+      {
+        "name": "priority",
+        "type": "VARCHAR",
+        "null_rate": 0.105,
+        "values": [
+          "Critical",
+          "High",
+          "Low",
+          "Medium",
+          null
+        ]
+      },
+      {
+        "name": "priority_rank",
+        "type": "INTEGER",
+        "null_rate": 0.105,
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          null
+        ]
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR",
+        "null_rate": 0.0,
+        "values": [
+          "Closed",
+          "Escalated",
+          "In Progress",
+          "Open",
+          "Pending Vendor",
+          "Resolved"
+        ]
+      },
+      {
+        "name": "is_closed",
+        "type": "BOOLEAN",
+        "null_rate": 0.0,
+        "values": [
+          false,
+          true
+        ]
+      },
+      {
+        "name": "building",
+        "type": "VARCHAR",
+        "null_rate": 0.0
+      },
+      {
+        "name": "submitted_by",
+        "type": "VARCHAR",
+        "null_rate": 0.0
+      },
+      {
+        "name": "assigned_to",
+        "type": "VARCHAR",
+        "null_rate": 0.0,
+        "values": [
+          "ABC Mechanical",
+          "CityWide Electric",
+          "Joe (in-house)",
+          "Maintenance Team",
+          "Overnight Crew",
+          "PestPro Services",
+          "Unassigned",
+          "Vendor Tech (unnamed)"
+        ]
+      },
+      {
+        "name": "assignee_type",
+        "type": "VARCHAR",
+        "null_rate": 0.0,
+        "values": [
+          "in-house",
+          "unassigned",
+          "vendor"
+        ]
+      },
+      {
+        "name": "resolution_notes",
+        "type": "VARCHAR",
+        "null_rate": 0.151
+      },
+      {
+        "name": "sla_hours",
+        "type": "INTEGER",
+        "null_rate": 0.401,
+        "values": [
+          4,
+          8,
+          24,
+          48,
+          72,
+          null
+        ]
+      },
+      {
+        "name": "cost_usd",
+        "type": "DECIMAL(12,2)",
+        "null_rate": 0.371
+      },
+      {
+        "name": "dq_cost_invalid",
+        "type": "BOOLEAN",
+        "null_rate": 0.0,
+        "values": [
+          false,
+          true
+        ]
+      },
+      {
+        "name": "category_from_field",
+        "type": "VARCHAR",
+        "null_rate": 0.048,
+        "values": [
+          "Cleaning & Janitorial",
+          "Electrical",
+          "Elevator",
+          "Fire & Life Safety",
+          "General Maintenance",
+          "HVAC",
+          "IT & Network",
+          "Pest Control",
+          "Plumbing",
+          "Security & Access",
+          null
+        ]
+      },
+      {
+        "name": "description_template",
+        "type": "VARCHAR",
+        "null_rate": 0.011
+      },
+      {
+        "name": "floor_no",
+        "type": "INTEGER",
+        "null_rate": 0.7,
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          null
+        ]
+      },
+      {
+        "name": "room_or_desk",
+        "type": "VARCHAR",
+        "null_rate": 0.803
+      },
+      {
+        "name": "asset_id",
+        "type": "VARCHAR",
+        "null_rate": 0.934
+      },
+      {
+        "name": "duplicate_of_ticket_id",
+        "type": "VARCHAR",
+        "null_rate": 0.92
+      },
+      {
+        "name": "root_cause",
+        "type": "VARCHAR",
+        "null_rate": 0.926,
+        "values": [
+          "clogged filter",
+          "corrosion",
+          "faulty wiring",
+          "improper installation",
+          "normal wear",
+          "power surge",
+          "rodent damage",
+          "software glitch",
+          "water damage",
+          "worn bearings",
+          null
+        ]
+      },
+      {
+        "name": "dq_created_unparsed",
+        "type": "BOOLEAN",
+        "null_rate": 0.0,
+        "values": [
+          false
+        ]
+      },
+      {
+        "name": "dq_resolved_unparsed",
+        "type": "BOOLEAN",
+        "null_rate": 0.0,
+        "values": [
+          false
+        ]
+      },
+      {
+        "name": "dq_resolved_before_created",
+        "type": "BOOLEAN",
+        "null_rate": 0.0,
+        "values": [
+          false,
+          true
+        ]
+      },
+      {
+        "name": "dq_status_date_conflict",
+        "type": "BOOLEAN",
+        "null_rate": 0.0,
+        "values": [
+          false,
+          true
+        ]
+      },
+      {
+        "name": "resolution_hours",
+        "type": "DOUBLE",
+        "null_rate": 0.663
+      },
+      {
+        "name": "category_std",
+        "type": "VARCHAR",
+        "null_rate": 0.0,
+        "values": [
+          "Cleaning & Janitorial",
+          "Electrical",
+          "Elevator",
+          "Fire & Life Safety",
+          "General Maintenance",
+          "HVAC",
+          "IT & Network",
+          "Pest Control",
+          "Plumbing",
+          "Security & Access"
+        ]
+      },
+      {
+        "name": "category_source",
+        "type": "VARCHAR",
+        "null_rate": 0.0,
+        "values": [
+          "description:llm (safety: rules)",
+          "source_field"
+        ]
+      },
+      {
+        "name": "category_from_description",
+        "type": "VARCHAR",
+        "null_rate": 0.011,
+        "values": [
+          "Cleaning & Janitorial",
+          "Electrical",
+          "Elevator",
+          "Fire & Life Safety",
+          "General Maintenance",
+          "HVAC",
+          "IT & Network",
+          "Pest Control",
+          "Plumbing",
+          "Security & Access",
+          null
+        ]
+      },
+      {
+        "name": "dq_category_conflict",
+        "type": "BOOLEAN",
+        "null_rate": 0.0,
+        "values": [
+          false,
+          true
+        ]
+      },
+      {
+        "name": "issue_type",
+        "type": "VARCHAR",
+        "null_rate": 0.011
+      },
+      {
+        "name": "is_safety_hazard",
+        "type": "BOOLEAN",
+        "null_rate": 0.011,
+        "values": [
+          false,
+          true,
+          null
+        ]
+      },
+      {
+        "name": "inherent_severity",
+        "type": "VARCHAR",
+        "null_rate": 0.011,
+        "values": [
+          "critical",
+          "high",
+          "low",
+          "medium",
+          null
+        ]
+      },
+      {
+        "name": "enrichment_source",
+        "type": "VARCHAR",
+        "null_rate": 0.011,
+        "values": [
+          "llm (safety: rules)",
+          null
+        ]
+      },
+      {
+        "name": "enrichment_confidence",
+        "type": "DOUBLE",
+        "null_rate": 0.011,
+        "values": [
+          0.5,
+          1.0,
+          null
+        ]
+      },
+      {
+        "name": "is_confirmed_duplicate",
+        "type": "BOOLEAN",
+        "null_rate": 0.0,
+        "values": [
+          false,
+          true
+        ]
+      },
+      {
+        "name": "sla_met",
+        "type": "BOOLEAN",
+        "null_rate": 0.861,
+        "values": [
+          false,
+          true,
+          null
+        ]
+      }
+    ],
+    "dq_facts": [
+      {
+        "check": "R15 source category disagrees with description",
+        "rows_affected": 632,
+        "of": 10250
+      },
+      {
+        "check": "R06 category and description swapped at source",
+        "rows_affected": 49,
+        "of": 10250
+      },
+      {
+        "check": "R09 cost present but not a valid non-negative amount",
+        "rows_affected": 192,
+        "of": 10250
+      },
+      {
+        "check": "R03 created_at missing or unparseable",
+        "rows_affected": 0,
+        "of": 10250
+      },
+      {
+        "check": "R03 resolved_at earlier than created_at (duration unusable)",
+        "rows_affected": 1866,
+        "of": 10250
+      },
+      {
+        "check": "R03 resolved_at present but unparseable",
+        "rows_affected": 0,
+        "of": 10250
+      },
+      {
+        "check": "R14 status and resolved_at disagree",
+        "rows_affected": 2227,
+        "of": 10250
+      },
+      {
+        "check": "building is null",
+        "rows_affected": 0,
+        "of": 10250
+      },
+      {
+        "check": "category_std is null",
+        "rows_affected": 0,
+        "of": 10250
+      },
+      {
+        "check": "cost_usd is null",
+        "rows_affected": 3798,
+        "of": 10250
+      },
+      {
+        "check": "created_at is null",
+        "rows_affected": 0,
+        "of": 10250
+      },
+      {
+        "check": "priority is null",
+        "rows_affected": 1078,
+        "of": 10250
+      },
+      {
+        "check": "resolution_hours is null",
+        "rows_affected": 6797,
+        "of": 10250
+      },
+      {
+        "check": "sla_hours is null",
+        "rows_affected": 4106,
+        "of": 10250
+      },
+      {
+        "check": "status is null",
+        "rows_affected": 0,
+        "of": 10250
+      }
+    ]
+  },
+  "business_context": "Users: the facilities director, site managers and the vendor-management team.\n- The director reviews SLA compliance monthly and must explain misses to the COO.\n- Site managers want to know which buildings and systems generate the most work and\n  which open tickets are safety risks right now.\n- Vendor management renews contracts yearly and compares vendors and in-house crews on\n  speed, SLA, escalations and cost.\n- Finance wants maintenance cost by building and category for next year's budget."
+}

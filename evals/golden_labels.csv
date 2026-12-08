@@ -1,0 +1,63 @@
+pattern,category,is_safety_hazard,note
+a/c leaking water,HVAC,false,
+alarm going off,Fire & Life Safety,true,ambiguous: could be an intrusion alarm
+ant infestation,Pest Control,false,
+badge reader,Security & Access,false,
+bird droppings,Pest Control,false,could be Cleaning
+breaker keeps tripping,Electrical,false,business-critical but not a hazard to people
+bugs in office,Pest Control,false,
+carpet coming up,General Maintenance,true,trip hazard stated
+carpet stain,Cleaning & Janitorial,false,
+ceiling tile falling,General Maintenance,true,
+climate control,HVAC,false,swapped-row remnant
+cockroach,Pest Control,false,
+cold,HVAC,false,one-word description
+conference room # needs deep cleaning,Cleaning & Janitorial,false,
+door # won't lock,Security & Access,false,lock failure is a security issue
+door handle broken,General Maintenance,false,
+drain clogged,Plumbing,false,
+elevator <asset> stuck,Elevator,false,no one inside (confirmed)
+elevator buttons,Elevator,false,
+elevator making grinding noise,Elevator,false,
+elevator out of order,Elevator,false,
+emergency exit sign,Fire & Life Safety,true,egress safety
+emergency lighting test failed,Fire & Life Safety,true,judgment call: emergency lighting is a life-safety system; keyword rules say Electrical
+faucet,Plumbing,false,
+fire alarm triggered,Fire & Life Safety,true,
+fire extinguisher,Fire & Life Safety,true,
+furniture request,General Maintenance,false,
+half the lights,Electrical,false,
+heating system,HVAC,false,
+hot water not working,Plumbing,false,
+hvac broken,HVAC,false,
+internet extremely slow,IT & Network,false,
+lights flickering,Electrical,false,
+mice spotted,Pest Control,false,
+need access card,Security & Access,false,
+need more outlets,Electrical,false,
+network jack,IT & Network,false,
+paint peeling,General Maintenance,false,
+parking lot pothole,General Maintenance,true,growing pothole: trip and vehicle hazard
+pipe burst,Plumbing,true,
+please check the hvac,HVAC,false,
+power outlet not working,Electrical,false,
+printer on,IT & Network,false,
+restrooms on,Cleaning & Janitorial,false,
+security camera,Security & Access,false,
+smoke detector,Fire & Life Safety,true,a detector that is not working is a life-safety gap
+sparking outlet,Electrical,true,
+spill in,Cleaning & Janitorial,true,slip hazard stated
+sprinkler head damaged,Fire & Life Safety,true,
+tailgating,Security & Access,false,security incident; not a physical hazard
+temperature control,HVAC,false,
+the ac unit,HVAC,false,
+toilet in,Plumbing,true,overflowing
+trash overflowing,Cleaning & Janitorial,false,
+unit <asset> cycling,HVAC,false,
+vpn issues,IT & Network,false,
+wasp nest,Pest Control,true,sting risk at an entrance
+water everywhere,Plumbing,true,
+water leak detected,Plumbing,true,
+wheelchair-accessible elevator,Elevator,true,uncertified lift in service
+wifi,IT & Network,false,
+window cracked,General Maintenance,false,

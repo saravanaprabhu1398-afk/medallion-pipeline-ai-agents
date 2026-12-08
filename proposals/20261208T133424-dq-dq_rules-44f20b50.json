@@ -1,0 +1,260 @@
+{
+  "id": "20261208T133424-dq-dq_rules-44f20b50",
+  "agent": "dq",
+  "kind": "dq_rules",
+  "risk": "medium",
+  "status": "pending",
+  "summary": "15/15 runnable DQ rules, 0 suspect",
+  "created_at": "2026-12-08T13:34:24Z",
+  "evidence": null,
+  "payload": [
+    {
+      "rule_id": "DQ01",
+      "title": "Missing or malformed ticket_id",
+      "columns": [
+        "ticket_id"
+      ],
+      "observation": "26 rows have a ticket_id that does not match TKT-<digits>. These are 'N/A' (9), empty (8), 'NULL' (5) and bare numbers such as '15', '20', '90' and '97'.",
+      "why_it_matters": "A ticket without a usable key cannot be deduplicated, joined to vendor invoices or traced in audits. Ticket counts and cost totals can then include phantom or double-counted rows.",
+      "action": "quarantine",
+      "severity": "high",
+      "violation_sql": "NOT regexp_matches(coalesce(trim(ticket_id),''), '^TKT-[0-9]+$')",
+      "valid": true,
+      "measured_violations": 26,
+      "measured_rate": 0.0025,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ02",
+      "title": "Duplicate ticket_id values",
+      "columns": [
+        "ticket_id"
+      ],
+      "observation": "19 distinct ticket_id values appear on more than one row (distinct_approx 10334 against 10280 rows confirms the key is not clean).",
+      "why_it_matters": "Duplicated tickets inflate per-site ticket volume, double-count cost in spend reports and distort SLA compliance rates used to evaluate vendors.",
+      "action": "flag",
+      "severity": "high",
+      "violation_sql": "trim(ticket_id) IN (SELECT trim(ticket_id) FROM bronze.raw_tickets WHERE regexp_matches(coalesce(trim(ticket_id),''), '^TKT-[0-9]+$') GROUP BY 1 HAVING count(*) > 1)",
+      "valid": true,
+      "measured_violations": 0,
+      "measured_rate": 0.0,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ03",
+      "title": "Test / dummy records",
+      "columns": [
+        "ticket_id",
+        "description",
+        "submitted_by"
+      ],
+      "observation": "The measurement shows 25 rows carrying test markers. The expression should be reconciled to that count before it is enforced.",
+      "why_it_matters": "Test tickets are not real facility work. Left in, they add fake volume, cost and SLA breaches to site and vendor dashboards.",
+      "action": "quarantine",
+      "severity": "high",
+      "violation_sql": "regexp_matches(lower(concat_ws(' ', ticket_id, description, submitted_by)), '(^|[^a-z])(test ticket|test record|testing|dummy|asdf|lorem)([^a-z]|$)')",
+      "valid": true,
+      "measured_violations": 0,
+      "measured_rate": 0.0,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ04",
+      "title": "Status contradicts resolved_at",
+      "columns": [
+        "status",
+        "resolved_at"
+      ],
+      "observation": "2127 rows are Open, In Progress, Pending Vendor or Escalated yet have a resolved_at. Another 100 rows are Closed or Resolved with an empty resolved_at.",
+      "why_it_matters": "Open-backlog counts and time-to-resolve metrics disagree depending on which field a report uses. Managers may chase work that is already finished, or miss tickets that were closed with no end time.",
+      "action": "flag",
+      "severity": "high",
+      "violation_sql": "(trim(status) IN ('Open','In Progress','Pending Vendor','Escalated') AND trim(coalesce(resolved_at,'')) NOT IN ('','???')) OR (trim(status) IN ('Closed','Resolved') AND trim(coalesce(resolved_at,'')) = '')",
+      "valid": true,
+      "measured_violations": 2227,
+      "measured_rate": 0.2166,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ05",
+      "title": "resolved_at earlier than created_at",
+      "columns": [
+        "created_at",
+        "resolved_at"
+      ],
+      "observation": "Among rows where both dates are ISO-formatted, 581 have resolved_at before created_at.",
+      "why_it_matters": "Negative resolution times pull down average time-to-resolve and make SLA compliance look better than it is. That can hide a failing vendor or crew.",
+      "action": "flag",
+      "severity": "high",
+      "violation_sql": "coalesce(try_strptime(trim(resolved_at),'%Y-%m-%dT%H:%M:%S'),try_strptime(trim(resolved_at),'%Y-%m-%d %H:%M:%S'),try_strptime(trim(resolved_at),'%m/%d/%Y %I:%M %p'),try_strptime(trim(resolved_at),'%Y-%m-%d'),try_strptime(trim(resolved_at),'%m/%d/%Y'),try_strptime(trim(resolved_at),'%d-%b-%Y %H:%M'),try_strptime(trim(resolved_at),'%m-%d-%Y %H:%M:%S')) < coalesce(try_strptime(trim(created_at),'%Y-%m-%dT%H:%M:%S'),try_strptime(trim(created_at),'%Y-%m-%d %H:%M:%S'),try_strptime(trim(created_at),'%m/%d/%Y %I:%M %p'),try_strptime(trim(created_at),'%Y-%m-%d'),try_strptime(trim(created_at),'%m/%d/%Y'),try_strptime(trim(created_at),'%d-%b-%Y %H:%M'),try_strptime(trim(created_at),'%m-%d-%Y %H:%M:%S'))",
+      "valid": true,
+      "measured_violations": 1683,
+      "measured_rate": 0.1637,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ06",
+      "title": "sla_hours sentinels and invalid tiers",
+      "columns": [
+        "sla_hours"
+      ],
+      "observation": "Only 4, 8, 24, 48 and 72 look like real SLA tiers (6144 rows). The remaining values are empty (2040), 'N/A' (1032), 999 (557), 0 (484), 'NULL' (14) and -1 (9), about 40% of rows in total.",
+      "why_it_matters": "Sentinel values break breach calculations: 999 means a ticket can never breach, and 0 or -1 means it breaches instantly. Vendor SLA penalties and compliance KPIs would be wrong.",
+      "action": "nullify",
+      "severity": "high",
+      "violation_sql": "coalesce(try_cast(trim(sla_hours) AS INTEGER), -12345) NOT IN (4,8,24,48,72)",
+      "valid": true,
+      "measured_violations": 4136,
+      "measured_rate": 0.4023,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ07",
+      "title": "Priority variants and missing priority",
+      "columns": [
+        "priority"
+      ],
+      "observation": "There are 22 distinct values for 4 levels, including 'hi' (591), 'high' (575), 'critical' (564), 'CRITICAL' (558), 'med' (553), 'Medium' (550), 'ASAP' and 'urgent!!!' (10). Another 1080 rows are empty and 6 are '???'.",
+      "why_it_matters": "Splitting one level across spellings under-counts critical work in triage and staffing reports. Missing priority also prevents assigning the correct SLA target.",
+      "action": "standardize",
+      "severity": "high",
+      "violation_sql": "coalesce(priority,'') NOT IN ('critical','high','medium','low')",
+      "valid": true,
+      "measured_violations": 8067,
+      "measured_rate": 0.7847,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ08",
+      "title": "Cost placeholders and negative values",
+      "columns": [
+        "cost"
+      ],
+      "observation": "Non-cost values include 'N/A' (494), 'TBD' (484), -1 (192), 'error' (12), 'NULL' (6) and -999 (3). Another 2637 rows are empty, and 295 are 0, which is ambiguous.",
+      "why_it_matters": "Negative sentinels like -999 and -1 directly reduce facility spend totals and per-vendor cost comparisons used in budgeting and contract renewals.",
+      "action": "nullify",
+      "severity": "high",
+      "violation_sql": "trim(coalesce(cost,'')) <> '' AND coalesce(try_cast(regexp_replace(trim(cost),'[$,]','','g') AS DOUBLE) < 0, true)",
+      "valid": true,
+      "measured_violations": 1191,
+      "measured_rate": 0.1159,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ09",
+      "title": "Tickets marked as duplicates in notes",
+      "columns": [
+        "resolution_notes",
+        "ticket_id"
+      ],
+      "observation": "823 rows have resolution_notes of the form 'Duplicate of ticket #NNNN. Closing.'",
+      "why_it_matters": "These are re-reports of the same issue. Counting them as separate work inflates demand per site and vendor workload by about 8%, which skews staffing and contract decisions.",
+      "action": "flag",
+      "severity": "medium",
+      "violation_sql": "regexp_matches(lower(coalesce(resolution_notes,'')), 'duplicate of ticket')",
+      "valid": true,
+      "measured_violations": 823,
+      "measured_rate": 0.0801,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ10",
+      "title": "Unparseable or placeholder created_at",
+      "columns": [
+        "created_at"
+      ],
+      "observation": "created_at has 8817 distinct values in many formats, with placeholders '00/00/0000' (8) and empty (7).",
+      "why_it_matters": "Without a creation time a ticket cannot be placed in monthly volume trends or measured against its SLA.",
+      "action": "nullify",
+      "severity": "medium",
+      "violation_sql": "coalesce(try_strptime(trim(created_at),'%Y-%m-%dT%H:%M:%S'),try_strptime(trim(created_at),'%Y-%m-%d %H:%M:%S'),try_strptime(trim(created_at),'%m/%d/%Y %I:%M %p'),try_strptime(trim(created_at),'%Y-%m-%d'),try_strptime(trim(created_at),'%m/%d/%Y'),try_strptime(trim(created_at),'%d-%b-%Y %H:%M'),try_strptime(trim(created_at),'%m-%d-%Y %H:%M:%S')) IS NULL",
+      "valid": true,
+      "measured_violations": 531,
+      "measured_rate": 0.0517,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ11",
+      "title": "Category synonyms and casing variants",
+      "columns": [
+        "category"
+      ],
+      "observation": "There are 111 distinct categories. Examples include 'Exterminator' (276), 'Pest' (275), 'pest control' (256) and 'Pest Control' (249); 'Fire Safety' (216), 'Sprinkler' (213) and 'fire safety' (210); and 'Elec' alongside 'ELECTRICAL'. 5 rows are empty. The canonical list in the SQL is a proposed target and should be confirmed with operations.",
+      "why_it_matters": "Spend and volume by trade are fragmented. For example, pest control appears as four small categories instead of one of the largest, which misleads vendor sourcing and preventive-maintenance planning.",
+      "action": "standardize",
+      "severity": "medium",
+      "violation_sql": "coalesce(trim(category),'') NOT IN ('Pest Control','Fire Safety','Plumbing','Electrical','HVAC','Cleaning','IT/Network','General Maintenance','Security','Access Control')",
+      "valid": true,
+      "measured_violations": 8610,
+      "measured_rate": 0.8375,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ12",
+      "title": "Ambiguous day/month dates",
+      "columns": [
+        "created_at",
+        "resolved_at"
+      ],
+      "observation": "Slash and dash day-first-or-month-first formats are common. resolved_at has 99/99/9999 99:99 aa (759), 99/99/9999 (444) and 99-99-9999 99:99:99 (383), and created_at has values like '05/07/2024'.",
+      "why_it_matters": "If both parts are 12 or less, May 7 and July 5 cannot be told apart. Monthly trends, seasonality and resolution durations can shift by months.",
+      "action": "flag",
+      "severity": "medium",
+      "violation_sql": "(regexp_matches(trim(coalesce(created_at,'')), '^(0[1-9]|1[0-2])[/-](0[1-9]|1[0-2])[/-][0-9]{4}') AND substr(trim(created_at),1,2) <> substr(trim(created_at),4,2)) OR (regexp_matches(trim(coalesce(resolved_at,'')), '^(0[1-9]|1[0-2])[/-](0[1-9]|1[0-2])[/-][0-9]{4}') AND substr(trim(resolved_at),1,2) <> substr(trim(resolved_at),4,2))",
+      "valid": true,
+      "measured_violations": 1641,
+      "measured_rate": 0.1596,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ13",
+      "title": "Unparseable resolved_at placeholders",
+      "columns": [
+        "resolved_at"
+      ],
+      "observation": "resolved_at contains '???' (16) and other non-date values. 4939 rows are empty, which is legitimate for unresolved tickets.",
+      "why_it_matters": "Placeholder text treated as a date either crashes duration calculations or silently drops tickets from resolution-time reporting.",
+      "action": "nullify",
+      "severity": "low",
+      "violation_sql": "trim(coalesce(resolved_at,'')) <> '' AND coalesce(try_strptime(trim(resolved_at),'%Y-%m-%dT%H:%M:%S'),try_strptime(trim(resolved_at),'%Y-%m-%d %H:%M:%S'),try_strptime(trim(resolved_at),'%m/%d/%Y %I:%M %p'),try_strptime(trim(resolved_at),'%Y-%m-%d'),try_strptime(trim(resolved_at),'%m/%d/%Y'),try_strptime(trim(resolved_at),'%d-%b-%Y %H:%M'),try_strptime(trim(resolved_at),'%m-%d-%Y %H:%M:%S')) IS NULL",
+      "valid": true,
+      "measured_violations": 253,
+      "measured_rate": 0.0246,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ14",
+      "title": "Free text pasted into category",
+      "columns": [
+        "category",
+        "description"
+      ],
+      "observation": "45 rows have a category longer than 30 characters, which suggests description text entered in the category field.",
+      "why_it_matters": "These tickets fall out of every trade bucket, so trade-level spend and volume are understated. The category should be re-derived from the description.",
+      "action": "nullify",
+      "severity": "low",
+      "violation_sql": "length(trim(coalesce(category,''))) > 30",
+      "valid": true,
+      "measured_violations": 45,
+      "measured_rate": 0.0044,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ15",
+      "title": "Status placeholders",
+      "columns": [
+        "status"
+      ],
+      "observation": "Besides the 6 real statuses (about 1600\u20131800 rows each), status contains 'NULL' (11), empty (10) and 'unknown' (6).",
+      "why_it_matters": "These tickets are counted neither as open backlog nor as completed, so backlog reports are slightly understated.",
+      "action": "nullify",
+      "severity": "low",
+      "violation_sql": "coalesce(trim(status),'') NOT IN ('Open','In Progress','Pending Vendor','Escalated','Resolved','Closed')",
+      "valid": true,
+      "measured_violations": 30,
+      "measured_rate": 0.0029,
+      "suspect": false
+    }
+  ],
+  "review": null
+}

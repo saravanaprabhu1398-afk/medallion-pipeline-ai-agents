@@ -1,0 +1,31 @@
+description,category,is_safety_hazard
+strong smell of gas near the cafeteria kitchen,Fire & Life Safety,true
+loo on 3rd flr blocked again,Plumbing,false
+AC dripping onto the server rack in DC1,HVAC,true
+someone keeps propping the fire door open with a chair,Fire & Life Safety,true
+card reader at the side gate flashing red and won't let anyone in,Security & Access,false
+rat seen running behind the canteen fridge,Pest Control,false
+cant get on the guest network from my laptop,IT & Network,false
+radiator in meeting room 4 stone cold,HVAC,false
+lift doors keep reopening on level 2,Elevator,false
+exposed wires hanging from ceiling above reception desk,Electrical,true
+coffee spilled all over the stairs,Cleaning & Janitorial,true
+blinds broken in the corner office,General Maintenance,false
+the bins by the loading bay havent been emptied all week,Cleaning & Janitorial,false
+water coming through the light fitting in the 5th floor kitchen,Plumbing,true
+CCTV monitor in security office showing no signal for cam 12,Security & Access,false
+fluorescent tube buzzing and flickering over my desk,Electrical,false
+too warm in open plan area since monday,HVAC,false
+fire panel showing fault on zone 3,Fire & Life Safety,true
+broken glass on the car park ramp,General Maintenance,true
+pigeons nesting above the main entrance,Pest Control,false
+teams calls keep dropping on 2nd floor,IT & Network,false
+urinal leaking onto floor,Plumbing,true
+escalator to mezzanine stopped,Elevator,false
+need a whiteboard mounted in room 12,General Maintenance,false
+smoke coming out of the photocopier,Fire & Life Safety,true
+door to the server room doesnt close properly anymore,Security & Access,false
+no power to the whole east wing,Electrical,false
+stain on the sofa in reception,Cleaning & Janitorial,false
+heater making burning smell,HVAC,true
+wasps getting into the canteen through the window,Pest Control,true

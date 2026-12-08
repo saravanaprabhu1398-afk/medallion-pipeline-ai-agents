@@ -1,0 +1,338 @@
+{
+  "id": "20261208T132940-schema-silver_schema-ba94f759",
+  "agent": "schema",
+  "kind": "silver_schema",
+  "risk": "high",
+  "status": "pending",
+  "summary": "typed silver schema for 13 columns",
+  "created_at": "2026-12-08T13:29:40Z",
+  "evidence": [
+    {
+      "column": "ticket_id",
+      "type": "VARCHAR",
+      "non_empty_raw": 10272,
+      "typed_non_null": 10258,
+      "parse_rate": 0.9986,
+      "status": "ok"
+    },
+    {
+      "column": "created_at",
+      "type": "TIMESTAMP",
+      "non_empty_raw": 10273,
+      "typed_non_null": 10250,
+      "parse_rate": 0.9978,
+      "agrees_with_hand_built": 1.0,
+      "status": "ok"
+    },
+    {
+      "column": "resolved_at",
+      "type": "TIMESTAMP",
+      "non_empty_raw": 5341,
+      "typed_non_null": 5088,
+      "parse_rate": 0.9526,
+      "agrees_with_hand_built": 0.9775,
+      "status": "ok"
+    },
+    {
+      "column": "category",
+      "type": "VARCHAR",
+      "non_empty_raw": 10275,
+      "typed_non_null": 10275,
+      "parse_rate": 1.0,
+      "status": "ok"
+    },
+    {
+      "column": "priority",
+      "type": "VARCHAR",
+      "non_empty_raw": 9200,
+      "typed_non_null": 9194,
+      "parse_rate": 0.9993,
+      "status": "ok"
+    },
+    {
+      "column": "status",
+      "type": "VARCHAR",
+      "non_empty_raw": 10270,
+      "typed_non_null": 10253,
+      "parse_rate": 0.9983,
+      "status": "ok"
+    },
+    {
+      "column": "building",
+      "type": "VARCHAR",
+      "non_empty_raw": 10274,
+      "typed_non_null": 10274,
+      "parse_rate": 1.0,
+      "status": "ok"
+    },
+    {
+      "column": "description",
+      "type": "VARCHAR",
+      "non_empty_raw": 10163,
+      "typed_non_null": 10163,
+      "parse_rate": 1.0,
+      "status": "ok"
+    },
+    {
+      "column": "submitted_by",
+      "type": "VARCHAR",
+      "non_empty_raw": 10273,
+      "typed_non_null": 10273,
+      "parse_rate": 1.0,
+      "status": "ok"
+    },
+    {
+      "column": "assigned_to",
+      "type": "VARCHAR",
+      "non_empty_raw": 7158,
+      "typed_non_null": 7158,
+      "parse_rate": 1.0,
+      "status": "ok"
+    },
+    {
+      "column": "resolution_notes",
+      "type": "VARCHAR",
+      "non_empty_raw": 8705,
+      "typed_non_null": 8705,
+      "parse_rate": 1.0,
+      "status": "ok"
+    },
+    {
+      "column": "cost",
+      "type": "DECIMAL(12,2)",
+      "non_empty_raw": 7643,
+      "typed_non_null": 6452,
+      "parse_rate": 0.8442,
+      "agrees_with_hand_built": 1.0,
+      "status": "ok"
+    },
+    {
+      "column": "sla_hours",
+      "type": "INTEGER",
+      "non_empty_raw": 8240,
+      "typed_non_null": 6144,
+      "parse_rate": 0.7456,
+      "agrees_with_hand_built": 1.0,
+      "status": "ok"
+    }
+  ],
+  "payload": {
+    "columns": [
+      {
+        "source_column": "ticket_id",
+        "target_column": "ticket_id",
+        "target_type": "VARCHAR",
+        "null_tokens": [
+          "",
+          "N/A",
+          "NULL"
+        ],
+        "formats": [],
+        "sentinels": [],
+        "expression": "CASE WHEN trim(ticket_id) IN ('', 'N/A', 'NULL') THEN NULL ELSE trim(ticket_id) END",
+        "sensitivity": "internal",
+        "rationale": "Values are mixed: bare numbers ('15', '20') alongside prefixed ids ('TKT-1000'). Null tokens are N/A (9), '' (8) and NULL (5). Stripping the prefix or casting to INTEGER could make different ids collide or drop values, so the column stays VARCHAR."
+      },
+      {
+        "source_column": "created_at",
+        "target_column": "created_at",
+        "target_type": "TIMESTAMP",
+        "null_tokens": [
+          "",
+          "00/00/0000"
+        ],
+        "formats": [
+          "%Y-%m-%dT%H:%M:%S",
+          "%Y-%m-%d %H:%M:%S",
+          "%m/%d/%Y %I:%M %p",
+          "%Y-%m-%d",
+          "%m/%d/%Y",
+          "%d-%b-%Y %H:%M",
+          "%m-%d-%Y %H:%M:%S",
+          "%d/%m/%Y %I:%M %p",
+          "%d/%m/%Y",
+          "%d-%m-%Y %H:%M:%S"
+        ],
+        "sentinels": [
+          "00/00/0000"
+        ],
+        "expression": "CASE WHEN trim(created_at) IN ('', '00/00/0000') THEN NULL WHEN regexp_full_match(trim(created_at), '[0-9]{10}') THEN make_timestamp(try_cast(trim(created_at) AS BIGINT) * 1000000) ELSE try_strptime(trim(created_at), ['%Y-%m-%dT%H:%M:%S', '%Y-%m-%d %H:%M:%S', '%m/%d/%Y %I:%M %p', '%Y-%m-%d', '%m/%d/%Y', '%d-%b-%Y %H:%M', '%m-%d-%Y %H:%M:%S', '%d/%m/%Y %I:%M %p', '%d/%m/%Y', '%d-%m-%Y %H:%M:%S']) END",
+        "sensitivity": "internal",
+        "rationale": "The shapes are 'too many', but top values show ISO dates ('2025-02-23', 8) and slash dates ('05/07/2024', 6), so the resolved_at format family is reused. '00/00/0000' (8) is a placeholder. No visible part exceeds 12, so the order is not settled. Month-first is tried first because the sibling column uses a US 12-hour AM/PM format; day-first is a fallback that only fires when the first part is above 12. The 10-digit epoch branch is defensive, since shapes are hidden here."
+      },
+      {
+        "source_column": "resolved_at",
+        "target_column": "resolved_at",
+        "target_type": "TIMESTAMP",
+        "null_tokens": [
+          "",
+          "???"
+        ],
+        "formats": [
+          "%Y-%m-%dT%H:%M:%S",
+          "%Y-%m-%d %H:%M:%S",
+          "%m/%d/%Y %I:%M %p",
+          "%Y-%m-%d",
+          "%m/%d/%Y",
+          "%d-%b-%Y %H:%M",
+          "%m-%d-%Y %H:%M:%S",
+          "%d/%m/%Y %I:%M %p",
+          "%d/%m/%Y",
+          "%d-%m-%Y %H:%M:%S"
+        ],
+        "sentinels": [],
+        "expression": "CASE WHEN trim(resolved_at) IN ('', '???') THEN NULL ELSE try_strptime(trim(resolved_at), ['%Y-%m-%dT%H:%M:%S', '%Y-%m-%d %H:%M:%S', '%m/%d/%Y %I:%M %p', '%Y-%m-%d', '%m/%d/%Y', '%d-%b-%Y %H:%M', '%m-%d-%Y %H:%M:%S', '%d/%m/%Y %I:%M %p', '%d/%m/%Y', '%d-%m-%Y %H:%M:%S']) END",
+        "sensitivity": "internal",
+        "rationale": "Shapes give the format order: ISO-T 1336, ISO space 1073, slash with AM/PM 759, ISO date 680, slash date 444, dd-Mon-yyyy 413 and dashed numeric 383. Examples ('01/01/2025', '01-01-2024') have no part above 12, so month-first is a weak choice backed by the US 12-hour clock, with a day-first fallback. Empty (4939) means not yet resolved, and '???' (16) is a null token."
+      },
+      {
+        "source_column": "category",
+        "target_column": "category",
+        "target_type": "VARCHAR",
+        "null_tokens": [
+          ""
+        ],
+        "formats": [],
+        "sentinels": [],
+        "expression": "CASE WHEN trim(category) = '' THEN NULL ELSE trim(category) END",
+        "sensitivity": "internal",
+        "rationale": "There are 111 distinct operator-chosen spellings of overlapping concepts, e.g. Pest 275, pest control 256, Pest Control 249, Exterminator 276. They are kept as trimmed VARCHAR because mapping them to a canonical taxonomy needs a reviewed lookup, not a cast. Only '' (5) is null."
+      },
+      {
+        "source_column": "priority",
+        "target_column": "priority",
+        "target_type": "VARCHAR",
+        "null_tokens": [
+          "",
+          "???"
+        ],
+        "formats": [],
+        "sentinels": [],
+        "expression": "CASE WHEN trim(priority) IN ('', '???') THEN NULL WHEN lower(trim(priority)) IN ('hi', 'high') THEN 'high' WHEN lower(trim(priority)) IN ('med', 'medium') THEN 'medium' ELSE lower(regexp_replace(trim(priority), '!+$', '')) END",
+        "sensitivity": "public",
+        "rationale": "There are 22 distinct values, mostly case and abbreviation variants: hi 591 / high 575, med 553 / medium 556 / Medium 550, critical 564 / CRITICAL 558. Only those unambiguous synonyms are folded. ASAP and urgent!!! (10) are kept as 'asap' and 'urgent' rather than guessing a level. Empty (1080) and ??? (6) become NULL."
+      },
+      {
+        "source_column": "status",
+        "target_column": "status",
+        "target_type": "VARCHAR",
+        "null_tokens": [
+          "",
+          "NULL",
+          "unknown"
+        ],
+        "formats": [],
+        "sentinels": [],
+        "expression": "CASE WHEN trim(status) IN ('', 'NULL') OR lower(trim(status)) = 'unknown' THEN NULL ELSE trim(status) END",
+        "sensitivity": "public",
+        "rationale": "The column is clean, with six real states of about 1600-1800 each (In Progress 1788 ... Resolved 1614). Noise is limited to NULL (11), '' (10) and 'unknown' (6), which become NULL."
+      },
+      {
+        "source_column": "building",
+        "target_column": "building",
+        "target_type": "VARCHAR",
+        "null_tokens": [
+          ""
+        ],
+        "formats": [],
+        "sentinels": [],
+        "expression": "CASE WHEN trim(building) = '' THEN NULL ELSE trim(building) END",
+        "sensitivity": "internal",
+        "rationale": "There are 20 distinct values against 17 known sites, and the shapes show proper site names (HQ Floor 1, Remote Site Beta, Data Center 1). It is kept as trimmed VARCHAR; '' (6) is null."
+      },
+      {
+        "source_column": "description",
+        "target_column": "description",
+        "target_type": "VARCHAR",
+        "null_tokens": [
+          ""
+        ],
+        "formats": [],
+        "sentinels": [],
+        "expression": "CASE WHEN trim(description) = '' THEN NULL ELSE description END",
+        "sensitivity": "internal",
+        "rationale": "This is free text with 4651 distinct values and 117 empties. It describes facility issues with room and site references, so it is internal; the text is kept unchanged."
+      },
+      {
+        "source_column": "submitted_by",
+        "target_column": "submitted_by",
+        "target_type": "VARCHAR",
+        "null_tokens": [
+          ""
+        ],
+        "formats": [],
+        "sentinels": [],
+        "expression": "CASE WHEN trim(submitted_by) = '' THEN NULL ELSE trim(submitted_by) END",
+        "sensitivity": "confidential",
+        "rationale": "These are people's names (Chris Taylor 377, jane doe 328, 'a. aaa' initials shape 894), so the column is confidential. There are 38 distinct variants of the same people; merging them needs a lookup, so values are only trimmed. '' (7) is null."
+      },
+      {
+        "source_column": "assigned_to",
+        "target_column": "assigned_to",
+        "target_type": "VARCHAR",
+        "null_tokens": [
+          ""
+        ],
+        "formats": [],
+        "sentinels": [],
+        "expression": "CASE WHEN trim(assigned_to) = '' THEN NULL ELSE trim(assigned_to) END",
+        "sensitivity": "confidential",
+        "rationale": "There are 8 distinct assignees, mostly teams and vendors, but 'Joe (in-house)' (997) names a person, so the column is confidential. Empty (3122) means unassigned."
+      },
+      {
+        "source_column": "resolution_notes",
+        "target_column": "resolution_notes",
+        "target_type": "VARCHAR",
+        "null_tokens": [
+          ""
+        ],
+        "formats": [],
+        "sentinels": [],
+        "expression": "CASE WHEN trim(resolution_notes) = '' THEN NULL ELSE resolution_notes END",
+        "sensitivity": "internal",
+        "rationale": "These are free-text notes with 886 distinct values and 1575 empties, including templated texts like 'fixed' 821 and 'done' 755. They are kept as text."
+      },
+      {
+        "source_column": "cost",
+        "target_column": "cost",
+        "target_type": "DECIMAL(12,2)",
+        "null_tokens": [
+          "",
+          "N/A",
+          "TBD",
+          "NULL",
+          "error"
+        ],
+        "formats": [],
+        "sentinels": [
+          "-1",
+          "-999"
+        ],
+        "expression": "CASE WHEN trim(cost) IN ('', 'N/A', 'TBD', 'NULL', 'error') THEN NULL WHEN try_cast(regexp_replace(trim(cost), '^[$]', '') AS DECIMAL(12,2)) IN (-1, -999) THEN NULL ELSE try_cast(regexp_replace(trim(cost), '^[$]', '') AS DECIMAL(12,2)) END",
+        "sensitivity": "internal",
+        "rationale": "Null tokens are '' 2637, N/A 494, TBD 484, error 12 and NULL 6. -1 (192) and -999 (3) are placeholders. 0 (295) is kept as a plausible no-charge value. Shapes are hidden, so only a leading '$' is stripped, and anything else unparseable becomes NULL through try_cast."
+      },
+      {
+        "source_column": "sla_hours",
+        "target_column": "sla_hours",
+        "target_type": "INTEGER",
+        "null_tokens": [
+          "",
+          "N/A",
+          "NULL"
+        ],
+        "formats": [],
+        "sentinels": [
+          "999",
+          "-1",
+          "0"
+        ],
+        "expression": "CASE WHEN trim(sla_hours) IN ('', 'N/A', 'NULL') THEN NULL WHEN try_cast(trim(sla_hours) AS INTEGER) IN (999, -1, 0) THEN NULL ELSE try_cast(trim(sla_hours) AS INTEGER) END",
+        "sensitivity": "public",
+        "rationale": "The real tiers are 4/8/24/48/72 (about 1190-1270 each). 999 (557) and -1 (shape '-9', 9) are placeholders. The '9' shape (2916) minus 8 (1238) and 4 (1194) leaves about 484 zeros, and a 0-hour SLA is treated as a placeholder. Null tokens are '' 2040, N/A 1032 and NULL 14."
+      }
+    ],
+    "ddl": "CREATE TABLE silver.tickets_typed (ticket_id VARCHAR, created_at TIMESTAMP, resolved_at TIMESTAMP, category VARCHAR, priority VARCHAR, status VARCHAR, building VARCHAR, description VARCHAR, submitted_by VARCHAR, assigned_to VARCHAR, resolution_notes VARCHAR, cost DECIMAL(12,2), sla_hours INTEGER);"
+  },
+  "review": null
+}

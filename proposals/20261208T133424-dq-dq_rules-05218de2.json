@@ -1,0 +1,256 @@
+{
+  "id": "20261208T133424-dq-dq_rules-05218de2",
+  "agent": "dq",
+  "kind": "dq_rules",
+  "risk": "medium",
+  "status": "pending",
+  "summary": "15/15 runnable DQ rules, 8 suspect",
+  "created_at": "2026-12-08T13:34:24Z",
+  "evidence": null,
+  "payload": [
+    {
+      "rule_id": "DQ01",
+      "title": "Invalid Ticket IDs",
+      "columns": [
+        "ticket_id"
+      ],
+      "observation": "There are 8 rows with invalid ticket IDs such as 'N/A', '', and 'NULL'.",
+      "why_it_matters": "These entries do not represent real tickets, leading to incorrect counts of total tickets.",
+      "action": "quarantine",
+      "severity": "high",
+      "violation_sql": "(ticket_id = 'N/A' OR ticket_id = '' OR ticket_id = 'NULL')",
+      "valid": true,
+      "measured_violations": 22,
+      "measured_rate": 0.0021,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ02",
+      "title": "Invalid Created Dates",
+      "columns": [
+        "created_at"
+      ],
+      "observation": "There are 7 rows with invalid dates such as '00/00/0000' and '2025-03-26'.",
+      "why_it_matters": "These entries do not represent real ticket creation times, leading to incorrect timeline analysis.",
+      "action": "quarantine",
+      "severity": "high",
+      "violation_sql": "(created_at = '00/00/0000' OR created_at = '' OR try_strptime(created_at, '%Y-%m-%d') IS NULL)",
+      "valid": true,
+      "measured_violations": 9122,
+      "measured_rate": 0.8874,
+      "suspect": true
+    },
+    {
+      "rule_id": "DQ03",
+      "title": "Invalid Resolved Dates",
+      "columns": [
+        "resolved_at"
+      ],
+      "observation": "There are 4939 rows with invalid resolved dates such as '', '???' and various date formats.",
+      "why_it_matters": "These entries do not represent real resolution times, leading to incorrect SLA compliance analysis.",
+      "action": "quarantine",
+      "severity": "high",
+      "violation_sql": "(resolved_at = '' OR resolved_at = '???') OR try_strptime(resolved_at, '%Y-%m-%d %H:%M:%S') IS NULL",
+      "valid": true,
+      "measured_violations": 9207,
+      "measured_rate": 0.8956,
+      "suspect": true
+    },
+    {
+      "rule_id": "DQ04",
+      "title": "Resolved Before Created",
+      "columns": [
+        "created_at",
+        "resolved_at"
+      ],
+      "observation": "There are 581 rows where resolved_at is before created_at.",
+      "why_it_matters": "These entries indicate incorrect timestamps, leading to incorrect SLA compliance analysis.",
+      "action": "quarantine",
+      "severity": "high",
+      "violation_sql": "(try_strptime(resolved_at, '%Y-%m-%d %H:%M:%S') < try_strptime(created_at, '%Y-%m-%d'))",
+      "valid": true,
+      "measured_violations": 56,
+      "measured_rate": 0.0054,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ05",
+      "title": "Closed/Resolved Without Resolved Date",
+      "columns": [
+        "status",
+        "resolved_at"
+      ],
+      "observation": "There are 100 rows where status is 'closed' or 'resolved', but resolved_at is empty.",
+      "why_it_matters": "These entries indicate incorrect ticket statuses, leading to incorrect SLA compliance analysis.",
+      "action": "quarantine",
+      "severity": "high",
+      "violation_sql": "(lower(status) IN ('closed', 'resolved') AND (resolved_at = '' OR try_strptime(resolved_at, '%Y-%m-%d %H:%M:%S') IS NULL))",
+      "valid": true,
+      "measured_violations": 2639,
+      "measured_rate": 0.2567,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ06",
+      "title": "Open Status With Resolved Date",
+      "columns": [
+        "status",
+        "resolved_at"
+      ],
+      "observation": "There are 2127 rows where status is 'open', but resolved_at has a value.",
+      "why_it_matters": "These entries indicate incorrect ticket statuses, leading to incorrect SLA compliance analysis.",
+      "action": "quarantine",
+      "severity": "high",
+      "violation_sql": "(lower(status) IN ('in progress', 'pending vendor', 'escalated') AND try_strptime(resolved_at, '%Y-%m-%d %H:%M:%S') IS NOT NULL)",
+      "valid": true,
+      "measured_violations": 318,
+      "measured_rate": 0.0309,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ07",
+      "title": "Invalid Priority Levels",
+      "columns": [
+        "priority"
+      ],
+      "observation": "There are 1080 rows with invalid priority levels such as '', 'hi', and '???'.",
+      "why_it_matters": "These entries do not represent real priorities, leading to incorrect prioritization of tickets.",
+      "action": "quarantine",
+      "severity": "high",
+      "violation_sql": "(priority = '' OR lower(priority) IN ('hi', 'asap', 'urgent!!!'))",
+      "valid": true,
+      "measured_violations": 1689,
+      "measured_rate": 0.1643,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ08",
+      "title": "Invalid Building Names",
+      "columns": [
+        "building"
+      ],
+      "observation": "There are 6 rows with invalid building names such as '', and various shapes.",
+      "why_it_matters": "These entries do not represent real buildings, leading to incorrect location analysis.",
+      "action": "quarantine",
+      "severity": "high",
+      "violation_sql": "(building = '' OR trim(lower(building)) NOT IN ('hq floor 1', 'hq floor 2', 'remote site alpha', 'remote site beta'))",
+      "valid": true,
+      "measured_violations": 7716,
+      "measured_rate": 0.7506,
+      "suspect": true
+    },
+    {
+      "rule_id": "DQ09",
+      "title": "Invalid Category Names",
+      "columns": [
+        "category"
+      ],
+      "observation": "There are 45 rows with category names longer than 30 characters.",
+      "why_it_matters": "These entries do not represent real categories, leading to incorrect categorization of tickets.",
+      "action": "quarantine",
+      "severity": "high",
+      "violation_sql": "(length(trim(lower(category))) > 30)",
+      "valid": true,
+      "measured_violations": 45,
+      "measured_rate": 0.0044,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ10",
+      "title": "Invalid Resolution Notes",
+      "columns": [
+        "resolution_notes"
+      ],
+      "observation": "There are 823 rows with resolution notes claiming duplicates.",
+      "why_it_matters": "These entries do not represent real resolutions, leading to incorrect resolution analysis.",
+      "action": "quarantine",
+      "severity": "high",
+      "violation_sql": "(lower(resolution_notes) LIKE '%duplicate%')",
+      "valid": true,
+      "measured_violations": 823,
+      "measured_rate": 0.0801,
+      "suspect": false
+    },
+    {
+      "rule_id": "DQ11",
+      "title": "Invalid SLA Hours",
+      "columns": [
+        "sla_hours"
+      ],
+      "observation": "There are 2040 rows with invalid SLA hours such as '', 'N/A', and various shapes.",
+      "why_it_matters": "These entries do not represent real SLAs, leading to incorrect SLA compliance analysis.",
+      "action": "quarantine",
+      "severity": "high",
+      "violation_sql": "(sla_hours = '' OR trim(lower(sla_hours)) NOT IN ('4', '8', '24', '48', '72'))",
+      "valid": true,
+      "measured_violations": 4136,
+      "measured_rate": 0.4023,
+      "suspect": true
+    },
+    {
+      "rule_id": "DQ12",
+      "title": "Invalid Cost Values",
+      "columns": [
+        "cost"
+      ],
+      "observation": "There are 2637 rows with invalid cost values such as '', 'N/A', and various shapes.",
+      "why_it_matters": "These entries do not represent real costs, leading to incorrect financial analysis.",
+      "action": "quarantine",
+      "severity": "high",
+      "violation_sql": "(cost = '' OR trim(lower(cost)) NOT IN ('0', 'n/a', 'tbd'))",
+      "valid": true,
+      "measured_violations": 9007,
+      "measured_rate": 0.8762,
+      "suspect": true
+    },
+    {
+      "rule_id": "DQ13",
+      "title": "Invalid Assigned To Values",
+      "columns": [
+        "assigned_to"
+      ],
+      "observation": "There are 3122 rows with invalid assigned to values such as '', and various shapes.",
+      "why_it_matters": "These entries do not represent real assignees, leading to incorrect assignment analysis.",
+      "action": "quarantine",
+      "severity": "high",
+      "violation_sql": "(assigned_to = '' OR trim(lower(assigned_to)) NOT IN ('maintenance team', 'vendor tech', 'abc mechanical', 'overnight crew', 'pestpro services', 'joe (in-house)', 'citywide electric'))",
+      "valid": true,
+      "measured_violations": 3122,
+      "measured_rate": 0.3037,
+      "suspect": true
+    },
+    {
+      "rule_id": "DQ14",
+      "title": "Invalid Submitted By Values",
+      "columns": [
+        "submitted_by"
+      ],
+      "observation": "There are 7 rows with invalid submitted by values such as '', and various shapes.",
+      "why_it_matters": "These entries do not represent real submitters, leading to incorrect submission analysis.",
+      "action": "quarantine",
+      "severity": "high",
+      "violation_sql": "(submitted_by = '' OR trim(lower(submitted_by)) NOT IN ('chris taylor', 'emily brown', 'm. johnson', 'jane doe', 'jordan rivera', 'robert martinez', 's. williams', 'j. smith'))",
+      "valid": true,
+      "measured_violations": 7262,
+      "measured_rate": 0.7064,
+      "suspect": true
+    },
+    {
+      "rule_id": "DQ15",
+      "title": "Invalid Description Values",
+      "columns": [
+        "description"
+      ],
+      "observation": "There are 117 rows with invalid description values such as '', and various shapes.",
+      "why_it_matters": "These entries do not represent real descriptions, leading to incorrect ticket analysis.",
+      "action": "quarantine",
+      "severity": "high",
+      "violation_sql": "(description = '' OR trim(lower(description)) NOT IN ('pipe burst', 'wifi password not working', 'cold'))",
+      "valid": true,
+      "measured_violations": 9871,
+      "measured_rate": 0.9602,
+      "suspect": true
+    }
+  ],
+  "review": null
+}

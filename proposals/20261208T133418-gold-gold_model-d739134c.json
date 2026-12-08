@@ -1,0 +1,161 @@
+{
+  "id": "20261208T133418-gold-gold_model-d739134c",
+  "agent": "gold",
+  "kind": "gold_model",
+  "risk": "medium",
+  "status": "pending",
+  "summary": "4/4 gold models passed checks",
+  "created_at": "2026-12-08T13:34:18Z",
+  "evidence": {
+    "all_models": [
+      {
+        "name": "sla_compliance",
+        "business_question": "The facilities director reviews monthly whether the company is meeting its service level agreements (SLAs) and must explain any misses to the COO.",
+        "grain": [
+          "ticket_id"
+        ],
+        "sql": "SELECT ticket_id, created_at, resolved_at, sla_hours, sla_met FROM silver.tickets WHERE is_confirmed_duplicate = false",
+        "caveats": "86.1% of tickets lack a usable SLA status (null or conflicting values).",
+        "dimensional_role": "fact",
+        "valid": true,
+        "rows": 10240,
+        "grain_duplicates": 0,
+        "missing_grain_columns": [],
+        "pii_columns": []
+      },
+      {
+        "name": "site_activity",
+        "business_question": "Site managers want to know which buildings and systems generate the most work, as well as current open safety risks.",
+        "grain": [
+          "building",
+          "category_std"
+        ],
+        "sql": "SELECT building, category_std, COUNT(ticket_id) AS ticket_count, SUM(CASE WHEN is_safety_hazard THEN 1 ELSE 0 END) AS safety_risk_count FROM silver.tickets WHERE is_confirmed_duplicate = false GROUP BY building, category_std",
+        "caveats": "Some tickets lack a usable SLA status (86.1% null or conflicting values).",
+        "dimensional_role": "aggregate",
+        "valid": true,
+        "rows": 170,
+        "grain_duplicates": 0,
+        "missing_grain_columns": [],
+        "pii_columns": []
+      },
+      {
+        "name": "vendor_performance",
+        "business_question": "Vendor management renews contracts yearly and compares vendors and in-house crews on speed, SLA compliance, escalations, and cost.",
+        "grain": [
+          "assigned_to"
+        ],
+        "sql": "SELECT assigned_to, COUNT(ticket_id) AS ticket_count, SUM(CASE WHEN sla_met THEN 1 ELSE 0 END) / COUNT(ticket_id) * 100.0 AS sla_met_pct, AVG(resolution_hours) AS avg_resolution_time, SUM(cost_usd) AS total_cost FROM silver.tickets WHERE is_confirmed_duplicate = false AND assigned_to != 'Unassigned' GROUP BY assigned_to",
+        "caveats": "48.1% of tickets lack a resolution time and 37.1% have no cost.",
+        "dimensional_role": "fact",
+        "valid": true,
+        "rows": 7,
+        "grain_duplicates": 0,
+        "missing_grain_columns": [],
+        "pii_columns": []
+      },
+      {
+        "name": "maintenance_costs",
+        "business_question": "Finance wants maintenance costs by building and category for next year's budget.",
+        "grain": [
+          "building",
+          "category_std"
+        ],
+        "sql": "SELECT building, category_std, SUM(cost_usd) AS total_cost FROM silver.tickets WHERE is_confirmed_duplicate = false AND cost_usd IS NOT NULL GROUP BY building, category_std",
+        "caveats": "37.1% of tickets have no cost.",
+        "dimensional_role": "aggregate",
+        "valid": true,
+        "rows": 170,
+        "grain_duplicates": 0,
+        "missing_grain_columns": [],
+        "pii_columns": []
+      }
+    ],
+    "star_schema": {
+      "fact": "sla_compliance",
+      "dimensions": [
+        {
+          "name": "site_activity",
+          "columns": [
+            "building",
+            "category_std"
+          ],
+          "conformed_with": "maintenance_costs"
+        },
+        {
+          "name": "vendor_performance",
+          "columns": [
+            "assigned_to"
+          ],
+          "conformed_with": ""
+        }
+      ],
+      "notes": "The 'site_activity' dimension is shared between the site activity and maintenance costs models."
+    }
+  },
+  "payload": [
+    {
+      "name": "sla_compliance",
+      "business_question": "The facilities director reviews monthly whether the company is meeting its service level agreements (SLAs) and must explain any misses to the COO.",
+      "grain": [
+        "ticket_id"
+      ],
+      "sql": "SELECT ticket_id, created_at, resolved_at, sla_hours, sla_met FROM silver.tickets WHERE is_confirmed_duplicate = false",
+      "caveats": "86.1% of tickets lack a usable SLA status (null or conflicting values).",
+      "dimensional_role": "fact",
+      "valid": true,
+      "rows": 10240,
+      "grain_duplicates": 0,
+      "missing_grain_columns": [],
+      "pii_columns": []
+    },
+    {
+      "name": "site_activity",
+      "business_question": "Site managers want to know which buildings and systems generate the most work, as well as current open safety risks.",
+      "grain": [
+        "building",
+        "category_std"
+      ],
+      "sql": "SELECT building, category_std, COUNT(ticket_id) AS ticket_count, SUM(CASE WHEN is_safety_hazard THEN 1 ELSE 0 END) AS safety_risk_count FROM silver.tickets WHERE is_confirmed_duplicate = false GROUP BY building, category_std",
+      "caveats": "Some tickets lack a usable SLA status (86.1% null or conflicting values).",
+      "dimensional_role": "aggregate",
+      "valid": true,
+      "rows": 170,
+      "grain_duplicates": 0,
+      "missing_grain_columns": [],
+      "pii_columns": []
+    },
+    {
+      "name": "vendor_performance",
+      "business_question": "Vendor management renews contracts yearly and compares vendors and in-house crews on speed, SLA compliance, escalations, and cost.",
+      "grain": [
+        "assigned_to"
+      ],
+      "sql": "SELECT assigned_to, COUNT(ticket_id) AS ticket_count, SUM(CASE WHEN sla_met THEN 1 ELSE 0 END) / COUNT(ticket_id) * 100.0 AS sla_met_pct, AVG(resolution_hours) AS avg_resolution_time, SUM(cost_usd) AS total_cost FROM silver.tickets WHERE is_confirmed_duplicate = false AND assigned_to != 'Unassigned' GROUP BY assigned_to",
+      "caveats": "48.1% of tickets lack a resolution time and 37.1% have no cost.",
+      "dimensional_role": "fact",
+      "valid": true,
+      "rows": 7,
+      "grain_duplicates": 0,
+      "missing_grain_columns": [],
+      "pii_columns": []
+    },
+    {
+      "name": "maintenance_costs",
+      "business_question": "Finance wants maintenance costs by building and category for next year's budget.",
+      "grain": [
+        "building",
+        "category_std"
+      ],
+      "sql": "SELECT building, category_std, SUM(cost_usd) AS total_cost FROM silver.tickets WHERE is_confirmed_duplicate = false AND cost_usd IS NOT NULL GROUP BY building, category_std",
+      "caveats": "37.1% of tickets have no cost.",
+      "dimensional_role": "aggregate",
+      "valid": true,
+      "rows": 170,
+      "grain_duplicates": 0,
+      "missing_grain_columns": [],
+      "pii_columns": []
+    }
+  ],
+  "review": null
+}

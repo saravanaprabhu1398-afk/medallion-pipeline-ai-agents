@@ -1,0 +1,919 @@
+{
+  "table": "bronze.raw_tickets",
+  "rows": 10280,
+  "sampled": false,
+  "columns": {
+    "ticket_id": {
+      "empty": 8,
+      "distinct_approx": 10334,
+      "top_values": [
+        [
+          "N/A",
+          9
+        ],
+        [
+          "",
+          8
+        ],
+        [
+          "NULL",
+          5
+        ],
+        [
+          "15",
+          1
+        ],
+        [
+          "20",
+          1
+        ],
+        [
+          "90",
+          1
+        ],
+        [
+          "97",
+          1
+        ],
+        [
+          "TKT-1000",
+          1
+        ]
+      ],
+      "shapes": "free text (too many shapes)"
+    },
+    "created_at": {
+      "empty": 7,
+      "distinct_approx": 8817,
+      "top_values": [
+        [
+          "00/00/0000",
+          8
+        ],
+        [
+          "2025-02-23",
+          8
+        ],
+        [
+          "",
+          7
+        ],
+        [
+          "2025-03-26",
+          7
+        ],
+        [
+          "05/07/2024",
+          6
+        ],
+        [
+          "2024-04-03",
+          6
+        ],
+        [
+          "2024-04-15",
+          6
+        ],
+        [
+          "2024-07-12",
+          6
+        ]
+      ],
+      "shapes": "free text (too many shapes)"
+    },
+    "resolved_at": {
+      "empty": 4939,
+      "distinct_approx": 4846,
+      "top_values": [
+        [
+          "",
+          4939
+        ],
+        [
+          "???",
+          16
+        ],
+        [
+          "2025-03-14",
+          7
+        ],
+        [
+          "2025-04-15",
+          7
+        ],
+        [
+          "2025-03-12",
+          6
+        ],
+        [
+          "2024-06-27",
+          5
+        ],
+        [
+          "2024-10-08",
+          5
+        ],
+        [
+          "2024-11-06",
+          5
+        ]
+      ],
+      "shapes": [
+        [
+          "",
+          4939,
+          ""
+        ],
+        [
+          "9999-99-99a99:99:99",
+          1336,
+          "2024-01-01T10:13:34"
+        ],
+        [
+          "9999-99-99 99:99:99",
+          1073,
+          "2024-01-03 01:23:09"
+        ],
+        [
+          "99/99/9999 99:99 aa",
+          759,
+          "01/01/2025 01:57 PM"
+        ],
+        [
+          "9999-99-99",
+          680,
+          "2024-01-01"
+        ],
+        [
+          "99/99/9999",
+          444,
+          "01/01/2025"
+        ],
+        [
+          "99-aaa-9999 99:99",
+          413,
+          "01-Apr-2025 11:49"
+        ],
+        [
+          "99-99-9999 99:99:99",
+          383,
+          "01-01-2024 07:41:31"
+        ]
+      ]
+    },
+    "category": {
+      "empty": 5,
+      "distinct_approx": 111,
+      "top_values": [
+        [
+          "Exterminator",
+          276
+        ],
+        [
+          "Pest",
+          275
+        ],
+        [
+          "pest control",
+          256
+        ],
+        [
+          "Pest Control",
+          249
+        ],
+        [
+          "Fire Safety",
+          216
+        ],
+        [
+          "Sprinkler",
+          213
+        ],
+        [
+          "fire safety",
+          210
+        ],
+        [
+          "Plumbing Issue",
+          199
+        ]
+      ],
+      "shapes": [
+        [
+          "aaaaaaaa",
+          1995,
+          "CLEANING"
+        ],
+        [
+          "aaaa",
+          1140,
+          "Elec"
+        ],
+        [
+          "aaaaaaaaaa",
+          762,
+          "ELECTRICAL"
+        ],
+        [
+          "aaaaaaaaaaaa",
+          614,
+          "Connectivity"
+        ],
+        [
+          "aaaa aaaaaa",
+          535,
+          "Fire Safety"
+        ],
+        [
+          "aaaa aaaaaaa",
+          505,
+          "Pest Control"
+        ],
+        [
+          "aaaaaaa",
+          456,
+          "General"
+        ],
+        [
+          "aaaaaaa aaaaaaaaaaa",
+          341,
+          "General Maintenance"
+        ]
+      ]
+    },
+    "priority": {
+      "empty": 1080,
+      "distinct_approx": 22,
+      "top_values": [
+        [
+          "",
+          1080
+        ],
+        [
+          "hi",
+          591
+        ],
+        [
+          "high",
+          575
+        ],
+        [
+          "critical",
+          564
+        ],
+        [
+          "CRITICAL",
+          558
+        ],
+        [
+          "medium",
+          556
+        ],
+        [
+          "med",
+          553
+        ],
+        [
+          "Medium",
+          550
+        ]
+      ],
+      "shapes": [
+        [
+          "aaa",
+          2644,
+          "LOW"
+        ],
+        [
+          "aaaa",
+          2130,
+          "ASAP"
+        ],
+        [
+          "aaaaaaaa",
+          1663,
+          "CRITICAL"
+        ],
+        [
+          "aaaaaa",
+          1640,
+          "Medium"
+        ],
+        [
+          "aa",
+          1107,
+          "hi"
+        ],
+        [
+          "",
+          1080,
+          ""
+        ],
+        [
+          "aaaaaa!!!",
+          10,
+          "urgent!!!"
+        ],
+        [
+          "???",
+          6,
+          "???"
+        ]
+      ]
+    },
+    "status": {
+      "empty": 10,
+      "distinct_approx": 10,
+      "top_values": [
+        [
+          "In Progress",
+          1788
+        ],
+        [
+          "Pending Vendor",
+          1740
+        ],
+        [
+          "Escalated",
+          1716
+        ],
+        [
+          "Open",
+          1714
+        ],
+        [
+          "Closed",
+          1678
+        ],
+        [
+          "Resolved",
+          1614
+        ],
+        [
+          "NULL",
+          11
+        ],
+        [
+          "",
+          10
+        ]
+      ],
+      "shapes": [
+        [
+          "aa aaaaaaaa",
+          1788,
+          "In Progress"
+        ],
+        [
+          "aaaaaaa aaaaaa",
+          1740,
+          "Pending Vendor"
+        ],
+        [
+          "aaaa",
+          1725,
+          "NULL"
+        ],
+        [
+          "aaaaaaaaa",
+          1716,
+          "Escalated"
+        ],
+        [
+          "aaaaaa",
+          1678,
+          "Closed"
+        ],
+        [
+          "aaaaaaaa",
+          1614,
+          "Resolved"
+        ],
+        [
+          "",
+          10,
+          ""
+        ],
+        [
+          "aaaaaaa",
+          6,
+          "unknown"
+        ]
+      ]
+    },
+    "building": {
+      "empty": 6,
+      "distinct_approx": 20,
+      "top_values": [
+        [
+          "Remote Site Beta",
+          669
+        ],
+        [
+          "HQ Floor 1",
+          640
+        ],
+        [
+          "Remote Site Alpha",
+          631
+        ],
+        [
+          "Data Center 1",
+          624
+        ],
+        [
+          "HQ Floor 2",
+          624
+        ],
+        [
+          "Building 7",
+          618
+        ],
+        [
+          "Building 3",
+          611
+        ],
+        [
+          "Main Office",
+          601
+        ]
+      ],
+      "shapes": [
+        [
+          "aa aaaaa 9",
+          1833,
+          "HQ Floor 1"
+        ],
+        [
+          "aaaaaaaaa aaaaa",
+          1755,
+          "Cafeteria Block"
+        ],
+        [
+          "aaaaaaaa 9",
+          1229,
+          "Building 3"
+        ],
+        [
+          "aaaaa aaaa",
+          1166,
+          "Annex East"
+        ],
+        [
+          "aaaaa a",
+          1160,
+          "Tower A"
+        ],
+        [
+          "aaaaaa aaaa aaaa",
+          669,
+          "Remote Site Beta"
+        ],
+        [
+          "aaaaaa aaaa aaaaa",
+          631,
+          "Remote Site Alpha"
+        ],
+        [
+          "aaaa aaaaaa 9",
+          624,
+          "Data Center 1"
+        ]
+      ]
+    },
+    "description": {
+      "empty": 117,
+      "distinct_approx": 4651,
+      "top_values": [
+        [
+          "pipe burst",
+          154
+        ],
+        [
+          "wifi password not working",
+          136
+        ],
+        [
+          "cold",
+          119
+        ],
+        [
+          "",
+          117
+        ],
+        [
+          "Restrooms on 7 floor haven't been serviced today.",
+          23
+        ],
+        [
+          "bugs in office HQ Floor 2",
+          23
+        ],
+        [
+          "Wasp nest forming on Remote Site Beta exterior, near entrance.",
+          21
+        ],
+        [
+          "Carpet stain in executive suite, HQ Floor 1. Need professional cleaning.",
+          20
+        ]
+      ],
+      "shapes": [
+        [
+          "aaaa aaaaaaaaaaaa aaaaaaa aa aaaaaaa aaa",
+          208,
+          "Fire extinguisher expired in hallway near room 102, Annex East."
+        ],
+        [
+          "aaaaaaaa aaaaaa a-999 aaaaaaa aaaaa aaaa",
+          194,
+          "Security camera A-002 offline since yesterday. Covers parking lot sector 4."
+        ],
+        [
+          "aaaa 999 aaa'a aaaa. aaaaaa aaaaaaaaa aa",
+          175,
+          "Door 104 won't lock. Handle mechanism seems broken."
+        ],
+        [
+          "aaaa aaaaaa aaaa aaaaaaaaaa aaa aaa aaaa",
+          166,
+          "Need access card programmed for new employee starting Monday. Annex East 1 floor"
+        ],
+        [
+          "aaaaaaaaaa aaaa 999 aaaaa aaaa aaaaaaaa ",
+          166,
+          "Conference room 114 needs deep cleaning before client visit tomorrow."
+        ],
+        [
+          "aaaaaa aaaaaa aa aa aaaa, aaaa aaaaaa, a",
+          164,
+          "Carpet coming up at seam, trip hazard, Annex East 4 floor."
+        ],
+        [
+          "aaaaa aaaa aaaaaaaa aa aaaaaaa aaaaa, aa",
+          161,
+          "Water leak detected in ceiling tiles, Annex East room 122. Appears to be coming "
+        ],
+        [
+          "aaaaaaa aaaa aa aaaa 999 aaa aaaaaa. aaa",
+          160,
+          "Network jack at desk 101 not active. New hire needs connectivity."
+        ]
+      ]
+    },
+    "submitted_by": {
+      "empty": 7,
+      "distinct_approx": 38,
+      "top_values": [
+        [
+          "Chris Taylor",
+          377
+        ],
+        [
+          "Emily Brown",
+          360
+        ],
+        [
+          "M. Johnson",
+          337
+        ],
+        [
+          "jane doe",
+          328
+        ],
+        [
+          "Jordan Rivera",
+          326
+        ],
+        [
+          "robert martinez",
+          326
+        ],
+        [
+          "S. Williams",
+          323
+        ],
+        [
+          "J. Smith",
+          321
+        ]
+      ],
+      "shapes": [
+        [
+          "a. aaa",
+          894,
+          "D. Kim"
+        ],
+        [
+          "a. aaaaaa",
+          892,
+          "A. Garcia"
+        ],
+        [
+          "aaaaa aaa",
+          879,
+          "David Kim"
+        ],
+        [
+          "aaaa aaa",
+          648,
+          "Jane Doe"
+        ],
+        [
+          "aaaaa aaaaa",
+          647,
+          "Emily Brown"
+        ],
+        [
+          "a. aaaaaaaa",
+          638,
+          "R. Martinez"
+        ],
+        [
+          "a. aaaaa",
+          627,
+          "E. Brown"
+        ],
+        [
+          "aaaa aaaaa",
+          616,
+          "John Smith"
+        ]
+      ]
+    },
+    "assigned_to": {
+      "empty": 3122,
+      "distinct_approx": 8,
+      "top_values": [
+        [
+          "",
+          3122
+        ],
+        [
+          "maintenance team",
+          1076
+        ],
+        [
+          "vendor tech",
+          1046
+        ],
+        [
+          "ABC Mechanical",
+          1037
+        ],
+        [
+          "overnight crew",
+          1006
+        ],
+        [
+          "PestPro Services",
+          1001
+        ],
+        [
+          "Joe (in-house)",
+          997
+        ],
+        [
+          "CityWide Electric",
+          995
+        ]
+      ],
+      "shapes": [
+        [
+          "",
+          3122,
+          ""
+        ],
+        [
+          "aaaaaaaaaaa aaaa",
+          1076,
+          "maintenance team"
+        ],
+        [
+          "aaaaaa aaaa",
+          1046,
+          "vendor tech"
+        ],
+        [
+          "aaa aaaaaaaaaa",
+          1037,
+          "ABC Mechanical"
+        ],
+        [
+          "aaaaaaaaa aaaa",
+          1006,
+          "overnight crew"
+        ],
+        [
+          "aaaaaaa aaaaaaaa",
+          1001,
+          "PestPro Services"
+        ],
+        [
+          "aaa (aa-aaaaa)",
+          997,
+          "Joe (in-house)"
+        ],
+        [
+          "aaaaaaaa aaaaaaaa",
+          995,
+          "CityWide Electric"
+        ]
+      ]
+    },
+    "resolution_notes": {
+      "empty": 1575,
+      "distinct_approx": 886,
+      "top_values": [
+        [
+          "",
+          1575
+        ],
+        [
+          "Temporary fix applied. Permanent repair scheduled.",
+          830
+        ],
+        [
+          "fixed",
+          821
+        ],
+        [
+          "Issue could not be reproduced. Monitoring.",
+          783
+        ],
+        [
+          "done",
+          755
+        ],
+        [
+          "Vendor called. Scheduled for Friday.",
+          181
+        ],
+        [
+          "Vendor called. Scheduled for Monday.",
+          170
+        ],
+        [
+          "Vendor called. Scheduled for Wednesday.",
+          157
+        ]
+      ],
+      "shapes": [
+        [
+          "",
+          1575,
+          ""
+        ],
+        [
+          "aaaaaaaaa aaa aaaaaaa. aaaaaaaaa aaaaaa ",
+          830,
+          "Temporary fix applied. Permanent repair scheduled."
+        ],
+        [
+          "aaaaa",
+          821,
+          "fixed"
+        ],
+        [
+          "aaaaa aaaaa aaa aa aaaaaaaaaa. aaaaaaaaa",
+          783,
+          "Issue could not be reproduced. Monitoring."
+        ],
+        [
+          "aaaaaaaaaa aaaaaaaaaa. aaaaa aa aaaa. aa",
+          777,
+          "Dispatched technician. Fixed on site. Replaced capacitor."
+        ],
+        [
+          "aaaaaaaaa. aaaa 9.9 aaaaa aa aaaa.",
+          768,
+          "Completed. Took 0.5 hours on site."
+        ],
+        [
+          "aaaa",
+          755,
+          "done"
+        ],
+        [
+          "aaaaaaaaa aa aaaaaa #9999. aaaaaaa.",
+          738,
+          "Duplicate of ticket #1000. Closing."
+        ]
+      ]
+    },
+    "cost": {
+      "empty": 2637,
+      "distinct_approx": 5926,
+      "top_values": [
+        [
+          "",
+          2637
+        ],
+        [
+          "N/A",
+          494
+        ],
+        [
+          "TBD",
+          484
+        ],
+        [
+          "0",
+          295
+        ],
+        [
+          "-1",
+          192
+        ],
+        [
+          "error",
+          12
+        ],
+        [
+          "NULL",
+          6
+        ],
+        [
+          "-999",
+          3
+        ]
+      ],
+      "shapes": "free text (too many shapes)"
+    },
+    "sla_hours": {
+      "empty": 2040,
+      "distinct_approx": 11,
+      "top_values": [
+        [
+          "",
+          2040
+        ],
+        [
+          "48",
+          1267
+        ],
+        [
+          "24",
+          1252
+        ],
+        [
+          "8",
+          1238
+        ],
+        [
+          "4",
+          1194
+        ],
+        [
+          "72",
+          1193
+        ],
+        [
+          "N/A",
+          1032
+        ],
+        [
+          "999",
+          557
+        ]
+      ],
+      "shapes": [
+        [
+          "99",
+          3712,
+          "24"
+        ],
+        [
+          "9",
+          2916,
+          "0"
+        ],
+        [
+          "",
+          2040,
+          ""
+        ],
+        [
+          "a/a",
+          1032,
+          "N/A"
+        ],
+        [
+          "999",
+          557,
+          "999"
+        ],
+        [
+          "aaaa",
+          14,
+          "NULL"
+        ],
+        [
+          "-9",
+          9,
+          "-1"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+raw_value,status_std,is_closed
+open,Open,false
+in progress,In Progress,false
+pending vendor,Pending Vendor,false
+escalated,Escalated,false
+resolved,Resolved,true
+closed,Closed,true

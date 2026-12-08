@@ -1,0 +1,44 @@
+raw_value,category_std
+hvac,HVAC
+hvac system,HVAC
+a/c,HVAC
+ac,HVAC
+air conditioning,HVAC
+heating/cooling,HVAC
+heating cooling,HVAC
+climate control,HVAC
+electrical,Electrical
+electrical systems,Electrical
+elec,Electrical
+power,Electrical
+power issue,Electrical
+plumbing,Plumbing
+plumbing issue,Plumbing
+water/plumbing,Plumbing
+water issue,Plumbing
+elevator,Elevator
+elevator/escalator,Elevator
+lift,Elevator
+vertical transport,Elevator
+fire safety,Fire & Life Safety
+fire/safety,Fire & Life Safety
+fire alarm,Fire & Life Safety
+sprinkler,Fire & Life Safety
+security,Security & Access
+security systems,Security & Access
+access control,Security & Access
+badge/access,Security & Access
+it,IT & Network
+it/network,IT & Network
+it support,IT & Network
+network,IT & Network
+connectivity,IT & Network
+wifi,IT & Network
+pest,Pest Control
+pest control,Pest Control
+exterminator,Pest Control
+cleaning,Cleaning & Janitorial
+janitorial,Cleaning & Janitorial
+housekeeping,Cleaning & Janitorial
+maintenance,General Maintenance
+general maintenance,General Maintenance

@@ -1,0 +1,61 @@
+ticket_id,created_at,resolved_at,category,priority,status,building,description,submitted_by,assigned_to,resolution_notes,cost,sla_hours,requester_email
+TKT-8816,19-Jan-2025 14:57,2025/07/01 09:30,Network,Normal,Closed,Building 3,Internet extremely slow in Building 3. Speed test showing 2 Mbps down.,robert martinez,,Resolved. Root cause: corrosion.,7063.9,8,
+TKT-2285,2024-04-11,2025/07/01 09:30,Electrical Systems,medium,Closed,Building 7,"Emergency lighting test failed in stairwell C, Building 7.",john smith,,Parts on order. ETA 12 business days.,6937,,
+TKT-9350,01/03/2025 09:52 AM,2025/07/01 09:30,Janitorial,critical,Closed,Building 7,Spill in Building 7 lobby. Slip hazard.,jane doe,Joe (in-house),Dispatched technician. Fixed on site. Replaced relay.,,,
+TKT-8658,2024-06-23T19:23:19,2025/07/01 09:30,Fire/Safety,LOW,Closed,HQ Floor 1,"Fire alarm triggered in HQ Floor 1, 10 floor. No visible fire. Possible sensor malfunction.",Jane Doe,maintenance team,Duplicate of ticket #8616. Closing.,10360.51,8,
+TKT-2206,1738234758,2025/07/01 09:30,general maintenance,Critical,Closed,Tower A,Paint peeling in Tower A lobby. Looks bad for visitors.,Mike Johnson,CityWide Electric,Resolved. Root cause: power surge.,,72,
+TKT-4131,19-Feb-2025 15:35,2025/07/01 09:30,IT,High,Closed,Main Office,Printer on 7 floor not connecting to network. Model HP D-033.,Jordan Rivera,,Temporary fix applied. Permanent repair scheduled.,,72,
+TKT-2102,04-19-2025 22:22:22,2025/07/01 09:30,Electrical,Low,Closed,Warehouse South,Half the lights on 7 floor are out. Warehouse South.,Karen Lee,Joe (in-house),Parts on order. ETA 9 business days.,,24,
+TKT-1440,2024-01-12 14:28:23,2025/07/01 09:30,Other,high,Closed,Remote Site Beta,"Ceiling tile falling in Remote Site Beta hallway, 8 floor. Hazard.",Mike Johnson,,Temporary fix applied. Permanent repair scheduled.,TBD,72,
+TKT-3284,2024-03-26T02:32:19,2025/07/01 09:30,power issue,Normal,Closed,Remote Site Beta,Half the lights on 9 floor are out. Remote Site Beta.,Jordan Rivera,CityWide Electric,,,0,
+TKT-1461,15-Oct-2024 00:39,2025/07/01 09:30,Connectivity,lo,Closed,Remote Site Beta,Network jack at desk 38 not active. New hire needs connectivity.,Jordan Rivera,maintenance team,fixed,-1,999,
+TKT-9259,2025-04-11T22:21:49,2025/07/01 09:30,IT,Critical,Closed,HQ Floor 2,Network jack at desk 251 not active. New hire needs connectivity.,David Kim,overnight crew,,,,
+TKT-6446,12/01/2024 11:08 AM,2025/07/01 09:30,IT Support,Normal,Closed,HQ Floor 1,Internet extremely slow in HQ Floor 1. Speed test showing 2 Mbps down.,S. Williams,CityWide Electric,Resolved by ABC Mechanical.,12041.77,4,
+TKT-8730,06/11/2025,2025/07/01 09:30,General,High,Closed,Remote Site Alpha,"Ceiling tile falling in Remote Site Alpha hallway, 8 floor. Hazard.",Emily Brown,vendor tech,Vendor called. Scheduled for Wednesday.,,4,
+TKT-6069,2024-01-11 16:18:29,2025/07/01 09:30,fire safety,hi,Closed,Data Center 1,"Fire alarm triggered in Data Center 1, 6 floor. No visible fire. Possible sensor malfunction.",Sam Jackson,overnight crew,,,,
+TKT-7546,1713599364,2025/07/01 09:30,IT Support,LOW,Closed,HQ Floor 2,VPN issues from HQ Floor 2 conference room. Can't connect to corporate.,K. Lee,,,4316,72,
+TKT-6441,04/12/2024 09:52 AM,2025/07/01 09:30,water issue,crit,Closed,Warehouse South,Hot water not working in Warehouse South. Multiple sinks affected.,John Smith,,Parts on order. ETA 7 business days.,,,
+TKT-4604,2025-03-17T03:38:51,2025/07/01 09:30,Plumbing Issue,LOW,Closed,Building 3,Toilet in 9 floor men's restroom is overflowing. Urgent.,Lisa Chen,,,2170.87,4,
+TKT-3694,01/27/2025 01:13 PM,2025/07/01 09:30,security,Medium,Closed,Remote Site Alpha,alarm going off Remote Site Alpha no apparent reason,Tom Wilson,,Completed. Took 1.4 hours on site.,3044.71,0,
+TKT-1981,2024-09-24 12:47:53,2025/07/01 09:30,general maintenance,HIGH,Closed,HQ Floor 3,"Carpet coming up at seam, trip hazard, HQ Floor 3 5 floor.",J. Doe,,Resolved by maintenance team.,5913.46,24,
+TKT-2602,09/09/2024 11:20 PM,2025/07/01 09:30,plumbing,med,Closed,HQ Floor 3,Toilet in 11 floor men's restroom is overflowing. Urgent.,T. Wilson,ABC Mechanical,fixed,10721.73,8,
+TKT-7253,2024-02-19 07:39:14,2025/07/01 09:30,Lift,LOW,Closed,HQ Floor 3,Elevator A-022 stuck between floors 9 and 2. No one inside (confirmed).,J. Doe,,Resolved by PestPro Services.,3485.63,8,
+TKT-4756,2024-02-03 23:10:21,2025/07/01 09:30,ELEVATOR,hi,Closed,Warehouse South,Elevator making grinding noise. Warehouse South main elevator.,robert martinez,ABC Mechanical,Dispatched technician. Fixed on site. Replaced valve.,9146.09,,
+TKT-10886,2025-06-28T14:54:00,2025/07/01 09:30,plumbing,crit,Closed,Building 7,pipe burst,R. Martinez,overnight crew,,$2397.18,8,
+TKT-8216,1724408380,2025/07/01 09:30,Electrical,High,Closed,HQ Floor 1,"Lights flickering in HQ Floor 1, 2 floor hallway. Has been happening for 3 days.",Sam Jackson,PestPro Services,Issue could not be reproduced. Monitoring.,2866.86,8,
+TKT-9143,10/24/2024 02:06 AM,2025/07/01 09:30,Other,crit,Closed,Parking Garage,Paint peeling in Parking Garage lobby. Looks bad for visitors.,jane doe,,Parts on order. ETA 7 business days.,$2587.74,N/A,
+TKT-5378,04-Apr-2025 22:14,2025/07/01 09:30,Security Systems,Normal,Closed,Remote Site Alpha,Door 741 won't lock. Handle mechanism seems broken.,L. Chen,,Vendor called. Scheduled for Thursday.,,72,
+TKT-4172,11-30-2024 16:47:02,2025/07/01 09:30,Housekeeping,LOW,Closed,Warehouse South,Bird droppings on Warehouse South entrance canopy. Looks unprofessional.,Chris Taylor,CityWide Electric,Temporary fix applied. Permanent repair scheduled.,-1,N/A,
+TKT-7058,10-09-2024 11:17:40,2025/07/01 09:30,hvac,LOW,Closed,Cafeteria Block,The AC unit on 10 floor is not working. Room temp is around 87F. Please fix ASAP.,jane doe,PestPro Services,,5353.48,48,
+TKT-1037,2024-06-17 18:12:01,2025/07/01 09:30,Water/Plumbing,Medium,Closed,HQ Floor 2,pipe burst,Alex Garcia,,Temporary fix applied. Permanent repair scheduled.,14567.85,,
+TKT-6261,2024-09-07T05:32:06,2025/07/01 09:30,Access Control,high,Closed,Tower B,alarm going off Tower B no apparent reason,R. Martinez,,Temporary fix applied. Permanent repair scheduled.,$932.0,,
+TKT-10678,08/03/2024 10:35 PM,2025/07/01 09:30,Plumbing Issue,Medium,Closed,Annex West,"Drain clogged in janitor closet, 10 floor.",K. Lee,CityWide Electric,Resolved. Root cause: power surge.,,48,
+TKT-7605,2025-06-08,2025/07/01 09:30,plumbing,,Closed,Building 7,"Drain clogged in janitor closet, 3 floor.",D. Kim,,Completed. Took 2.9 hours on site.,N/A,,
+TKT-11083,01/28/2025,2025/07/01 09:30,Plumbing Issue,HIGH,Closed,Cafeteria Block,"Water leak detected in ceiling tiles, Cafeteria Block room 667. Appears to be coming from above.",Sam Jackson,PestPro Services,Issue could not be reproduced. Monitoring.,$160.54,24,
+TKT-4777,24-Jul-2024 23:08,2025/07/01 09:30,Other,hi,Closed,HQ Floor 1,Parking lot pothole getting larger. Near spot 30.,David Kim,,Resolved. Root cause: rodent damage.,6884.67,24,
+TKT-6186,03/08/2024 04:15 AM,2025/07/01 09:30,Pest,low,Closed,Annex East,Mice spotted in Annex East kitchen area. Droppings found in cabinets.,E. Brown,PestPro Services,Resolved. Root cause: water damage.,3184.32,999,
+TKT-11273,1704366445,2025/07/01 09:30,Breaker keeps tripping in server room 696. Critical — affect,,Closed,Annex West,electrical,Chris Taylor,,Issue could not be reproduced. Monitoring.,7683,24,
+TKT-4384,2024-12-02T16:39:01,2025/07/01 09:30,Connectivity,CRITICAL,Closed,HQ Floor 1,"WiFi down on 11 floor, HQ Floor 1. Multiple users affected.",C. Taylor,Joe (in-house),Parts on order. ETA 8 business days.,N/A,N/A,
+TKT-7398,04/21/2024 11:37 AM,2025/07/01 09:30,Plumbing,Low,Closed,Cafeteria Block,Hot water not working in Cafeteria Block. Multiple sinks affected.,Mike Johnson,ABC Mechanical,done,13041.91,999,
+TKT-9982,02/26/2024,2025/07/01 09:30,IT/Network,CRITICAL,Closed,Main Office,VPN issues from Main Office conference room. Can't connect to corporate.,T. Wilson,maintenance team,,7446.94,24,
+TKT-10855,2024-07-23T07:41:27,2025/07/01 09:30,SECURITY,crit,Closed,Remote Site Beta,Security camera F-022 offline since yesterday. Covers parking lot sector 3.,E. Brown,maintenance team,,0,,
+TKT-20000,2025/07/01 08:00,,Gas Leak,P1,Open,Warehouse North,Toilet in 4 floor men's restroom is overflowing. Urgent.,Jordan Rivera,maintenance team,,,8,user0@example.com
+TKT-20001,2025/07/02 08:01,,Elevator,P3,Open,Warehouse North,"WiFi down on 2 floor, Tower A. Multiple users affected.",Jordan Rivera,maintenance team,,,8,user1@example.com
+TKT-20002,2025/07/03 08:02,,IT,P1,Open,Warehouse North,Elevator E-012 stuck between floors 3 and 7. No one inside (confirmed).,Jordan Rivera,maintenance team,,,8,user2@example.com
+TKT-20003,2025/07/04 08:03,,Gas Leak,P3,Open,Tower A,smoke detector beeping Annex East,Jordan Rivera,maintenance team,,,8,user3@example.com
+TKT-20004,2025/07/05 08:04,,Elevator,P1,Open,Warehouse North,"Gas smell reported near the loading dock, Warehouse North.",Jordan Rivera,maintenance team,,,8,user4@example.com
+TKT-20005,2025/07/06 08:05,,Plumbing,P3,Open,Tower A,Toilet in 4 floor men's restroom is overflowing. Urgent.,Jordan Rivera,maintenance team,,,8,user5@example.com
+TKT-20006,2025/07/07 08:06,,Gas Leak,P1,Open,Annex East,"WiFi down on 2 floor, Tower A. Multiple users affected.",Jordan Rivera,maintenance team,,,8,user6@example.com
+TKT-20007,2025/07/08 08:07,,Gas Leak,P2,Open,Annex East,Elevator E-012 stuck between floors 3 and 7. No one inside (confirmed).,Jordan Rivera,maintenance team,,,8,user7@example.com
+TKT-20008,2025/07/09 08:08,,Fire Safety,P3,Open,Annex East,smoke detector beeping Annex East,Jordan Rivera,maintenance team,,,8,user8@example.com
+TKT-20009,2025/07/10 08:09,,Elevator,P2,Open,Tower A,"Gas smell reported near the loading dock, Warehouse North.",Jordan Rivera,maintenance team,,,8,user9@example.com
+TKT-20010,2025/07/11 08:10,,IT,P3,Open,Tower A,Toilet in 4 floor men's restroom is overflowing. Urgent.,Jordan Rivera,maintenance team,,,8,user10@example.com
+TKT-20011,2025/07/12 08:11,,Plumbing,P3,Open,Annex East,"WiFi down on 2 floor, Tower A. Multiple users affected.",Jordan Rivera,maintenance team,,,8,user11@example.com
+TKT-20012,2025/07/13 08:12,,Gas Leak,P2,Open,Annex East,Elevator E-012 stuck between floors 3 and 7. No one inside (confirmed).,Jordan Rivera,maintenance team,,,8,user12@example.com
+TKT-20013,2025/07/14 08:13,,Fire Safety,P2,Open,Warehouse North,smoke detector beeping Annex East,Jordan Rivera,maintenance team,,,8,user13@example.com
+TKT-20014,2025/07/15 08:14,,Plumbing,P1,Open,Warehouse North,"Gas smell reported near the loading dock, Warehouse North.",Jordan Rivera,maintenance team,,,8,user14@example.com
+TKT-20015,2025/07/16 08:15,,Fire Safety,P1,Open,Annex East,Toilet in 4 floor men's restroom is overflowing. Urgent.,Jordan Rivera,maintenance team,,,8,user15@example.com
+TKT-20016,2025/07/17 08:16,,IT,P2,Open,Annex East,"WiFi down on 2 floor, Tower A. Multiple users affected.",Jordan Rivera,maintenance team,,,8,user16@example.com
+TKT-20017,2025/07/18 08:17,,Plumbing,P3,Open,Tower A,Elevator E-012 stuck between floors 3 and 7. No one inside (confirmed).,Jordan Rivera,maintenance team,,,8,user17@example.com
+TKT-20018,2025/07/19 08:18,,Gas Leak,P3,Open,Annex East,smoke detector beeping Annex East,Jordan Rivera,maintenance team,,,8,user18@example.com
+TKT-20019,2025/07/20 08:19,,Elevator,P3,Open,Annex East,"Gas smell reported near the loading dock, Warehouse North.",Jordan Rivera,maintenance team,,,8,user19@example.com

@@ -1,0 +1,5 @@
+at,prompt_version,model,category_acc,safety_acc,baseline_category_acc,format_ok,cost_usd,promoted
+2026-12-08T08:04:37+00:00,classify-v1,ollama/qwen2.5:14b,1.0,1.0,0.9715,0.0,0.0,False
+2026-12-08T08:34:51+00:00,classify-v1,ollama/qwen2.5:14b,0.9827,0.7795,0.9715,1.0,0.0,False
+2026-12-08T11:25:29+00:00,classify-v1,ollama/qwen2.5:14b,0.9827,0.7798,0.9715,1.0,0.0,False
+2026-12-08T13:24:55+00:00,classify-v1,claude-opus-5-5,1.0,0.9052,0.9715,1.0,0.1845,True
